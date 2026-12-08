@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>말이 자라는 탐구 기록 | 화법과 언어 심화 탐구</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --paper:#f6f3ea; --card:#fffdf8; --ink:#22302a; --sub:#5d6a63; --line:#ddd6c4;
+  --green:#2f6b4f; --green-d:#1f4d38; --green-l:#e4efe6; --sprout:#86b95a;
+  --note:#fff4cf; --note-line:#e7c766; --warn:#b5432f; --warn-l:#fbe9e4;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;line-height:1.65;word-break:keep-all}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+
+/* ===== 상단 ===== */
+.topbar{position:sticky;top:0;z-index:20;background:var(--green-d);color:#fff;padding:10px 20px;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand svg{flex:none}
+.brand b{font-size:1.08rem;letter-spacing:-.01em;display:block;line-height:1.2}
+.brand small{opacity:.75;font-size:.78rem}
+.who{font-size:.85rem;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:99px}
+.saved{font-size:.78rem;opacity:.8;min-width:96px}
+.tb-btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:6px 12px;font-size:.86rem}
+.tb-btn:hover{background:rgba(255,255,255,.22)}
+.tb-btn.solid{background:#fff;color:var(--green-d);border-color:#fff;font-weight:600}
+.progress{position:sticky;top:var(--topH,56px);z-index:19;height:6px;background:#d9e5dc}
+.progress i{display:block;height:100%;width:0;background:var(--sprout);transition:width .3s}
+
+/* ===== 레이아웃 ===== */
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;max-width:1160px;margin:0 auto;padding:26px 20px 60px}
+.nav{position:sticky;top:calc(var(--topH,56px) + 24px);align-self:start}
+.nav-title{font-size:.78rem;color:var(--sub);margin:0 0 8px 4px;font-weight:600}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:10px;color:var(--ink);font-size:.93rem}
+.nav button:hover{background:#ece7da}
+.nav button.on{background:var(--green);color:#fff}
+.nav .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.7rem;background:var(--card);color:var(--sub)}
+.nav button.on .dot{border-color:#fff;color:var(--green)}
+.nav button.done .dot{background:var(--sprout);border-color:var(--sprout);color:#fff}
+.nav .pct{margin:16px 4px 0;font-size:.82rem;color:var(--sub)}
+.nav .pct b{color:var(--green);font-size:1.1rem}
+main{min-width:0}
+
+/* ===== 단계 ===== */
+.step{display:none}
+.step.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.step-head{margin-bottom:18px}
+.step-head .kicker{color:var(--green);font-weight:700;font-size:.85rem;letter-spacing:.02em}
+.step-head h2{margin:2px 0 6px;font-size:1.55rem;letter-spacing:-.02em}
+.step-head p{margin:0;color:var(--sub)}
+.time{display:inline-block;margin-top:8px;font-size:.8rem;background:var(--green-l);color:var(--green-d);padding:3px 10px;border-radius:99px}
+.sub-h{margin:30px 0 10px;font-size:1.08rem;display:flex;align-items:center;gap:8px}
+.sub-h::before{content:"";width:6px;height:18px;background:var(--sprout);border-radius:3px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:14px}
+.field{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
+.f-head{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.f-head label,.f-head .lab{font-weight:700;font-size:1rem;margin-right:auto}
+.req{color:var(--warn);font-size:.78rem;font-weight:600;margin-left:4px}
+.opt{color:var(--sub);font-size:.78rem;font-weight:500;margin-left:4px}
+.skill{font-size:.72rem;color:var(--green-d);background:var(--green-l);border:1px solid #c9ddcf;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.skill::before{content:"드러나는 국어 능력 · ";opacity:.7}
+.hint{margin:4px 0 10px;color:var(--sub);font-size:.9rem}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;resize:vertical;line-height:1.6}
+textarea:focus,input[type=text]:focus,select:focus{outline:2px solid #9cc7a9;border-color:#9cc7a9}
+select{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;width:100%}
+::placeholder{color:#a9ada6}
+.count{text-align:right;font-size:.8rem;color:var(--sub);margin-top:4px}
+.count.over{color:var(--warn)}
+details.help{margin-top:10px}
+details.help summary{cursor:pointer;font-size:.85rem;color:var(--green);font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:6px}
+details.help summary::-webkit-details-marker{display:none}
+details.help summary::before{content:"＋";font-weight:700}
+details.help[open] summary::before{content:"－"}
+.help-body{margin-top:8px;background:#f4f8f2;border-radius:10px;padding:12px 14px;font-size:.9rem}
+.help-body .formula{background:#fff;border:1px dashed #b9d1bf;border-radius:8px;padding:8px 10px;margin:4px 0 8px}
+.help-body ul{margin:4px 0 0;padding-left:18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* 선택 카드 */
+.choices{display:grid;gap:10px}
+.choices.c3{grid-template-columns:repeat(3,1fr)}
+.choices.c2{grid-template-columns:repeat(2,1fr)}
+.choices.c5{grid-template-columns:repeat(5,1fr)}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice span{display:block;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;cursor:pointer;height:100%;font-size:.95rem}
+.choice span small{display:block;color:var(--sub);font-size:.8rem;margin-top:2px}
+.choice input:checked+span{border-color:var(--green);background:var(--green-l);box-shadow:0 0 0 1px var(--green) inset}
+.choice input:focus-visible+span{outline:2px solid #9cc7a9}
+.grp-label{font-size:.82rem;font-weight:700;color:var(--sub);margin:12px 0 6px}
+
+/* 안내 상자 */
+.intro{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin-bottom:14px}
+.intro h3{margin:0 0 8px;font-size:1.05rem}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.pillar{background:var(--green-l);border-radius:12px;padding:12px 14px;font-size:.9rem}
+.pillar b{display:block;color:var(--green-d);margin-bottom:2px}
+.callout{border-left:4px solid var(--note-line);background:var(--note);border-radius:0 12px 12px 0;padding:12px 16px;font-size:.92rem;margin-bottom:14px}
+.callout.warn{border-color:#d98b78;background:var(--warn-l)}
+.callout>b:first-child{display:block;margin-bottom:2px}
+.callout ul{margin:4px 0 0;padding-left:18px}
+.mode-req{margin:6px 0 0;padding-left:18px;font-size:.82rem;color:var(--sub)}
+
+/* 개념 카드 */
+.concept{background:linear-gradient(135deg,#fffdf8,#f1f7ef);border:1px solid #c9ddcf;border-radius:var(--r);padding:18px 20px;margin-bottom:14px}
+.concept .tag{font-size:.78rem;color:var(--green);font-weight:700}
+.concept h3{margin:2px 0 10px;font-size:1.12rem}
+.concept dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;font-size:.92rem}
+.concept dt{font-weight:700;color:var(--green-d)}
+.concept dd{margin:0}
+.empty{color:var(--sub);font-size:.92rem;padding:14px;border:1.5px dashed var(--line);border-radius:12px;text-align:center}
+.topics{display:grid;gap:10px;margin-top:10px}
+.topic{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.9rem}
+.topic .tt{font-weight:700;font-size:.97rem;display:block;margin-bottom:4px}
+.topic .tt::before{content:"🌱 "}
+.topic .chips{display:inline-flex;gap:4px;margin-left:4px;vertical-align:1px}
+.topic .chips i{font-style:normal;font-size:.7rem;background:#f1ede2;color:var(--sub);border-radius:99px;padding:1px 7px;font-weight:500}
+.topic .meta{color:var(--sub);margin:2px 0}
+.topic .meta b{color:var(--ink);font-weight:600}
+.topic .tq{margin-top:6px;background:#f4f8f2;border-radius:8px;padding:6px 10px}
+.topic .tq b{color:var(--green-d)}
+mark{background:linear-gradient(transparent 40%,#ffe27a 40%);color:inherit;padding:0 2px}
+.topic-rem{background:var(--green-l);border:1px solid #c9ddcf;border-radius:var(--r);padding:14px 18px;margin-bottom:14px}
+.topic-rem small{display:block;color:var(--green-d);font-weight:700;font-size:.8rem}
+.topic-rem p{margin:2px 0 0;font-weight:700;font-size:1.02rem}
+.linkbtn{background:none;border:0;color:var(--green);font-weight:600;font-size:.85rem;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.mini{border:1px solid var(--green);background:#fff;color:var(--green);border-radius:8px;padding:4px 10px;font-size:.8rem;white-space:nowrap}
+.mini:hover{background:var(--green-l)}
+
+/* 체크 */
+.checks{display:grid;gap:8px}
+.chk{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:.93rem;cursor:pointer}
+.chk input{margin-top:5px;accent-color:var(--green);width:17px;height:17px;flex:none}
+.auto{display:grid;gap:6px}
+.auto div{display:flex;gap:10px;align-items:center;font-size:.92rem;padding:7px 12px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.auto .ok{color:var(--green-d)}
+.auto .ok::before{content:"✔";color:var(--sprout);font-weight:700}
+.auto .no{color:var(--warn)}
+.auto .no::before{content:"✖";font-weight:700}
+.auto .no button{margin-left:auto}
+
+/* 분석표 */
+.rowcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
+.rowcard .rh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.rowcard .rh b{background:var(--green);color:#fff;border-radius:8px;padding:2px 10px;font-size:.85rem}
+.rowcard .rh .st{font-size:.8rem;color:var(--sub);margin-right:auto}
+.rowcard .rh .st.ok{color:var(--green)}
+.rowcard .del{border:0;background:none;color:var(--sub);font-size:.82rem;text-decoration:underline}
+.rowgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rowgrid .full{grid-column:1/-1}
+.rowgrid label{font-size:.82rem;font-weight:700;color:var(--sub);display:block;margin-bottom:3px}
+.add{width:100%;border:1.5px dashed var(--green);background:#fff;color:var(--green);border-radius:12px;padding:10px;font-weight:600}
+.add:hover{background:var(--green-l)}
+
+/* 흔들어 보기 */
+.shake{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.shake>label{display:flex;gap:10px;cursor:pointer;align-items:flex-start}
+.shake>label input{margin-top:5px;accent-color:var(--green);width:17px;height:17px;flex:none}
+.shake>label b{display:block}
+.shake>label small{color:var(--sub);font-size:.86rem}
+.shake textarea{margin-top:10px;display:none}
+.shake.on{border-color:var(--green);background:#fbfdfa}
+.shake.on textarea{display:block}
+
+/* 흐름 */
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:stretch}
+.flowmap{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;font-size:.86rem}
+.flowmap span{background:#fff;border:1px solid #c9ddcf;border-radius:99px;padding:5px 12px}
+.flowmap span.hl{background:var(--green);color:#fff;border-color:var(--green)}
+.flowmap em{font-style:normal;color:var(--sprout);font-weight:700}
+.fgrid{display:grid;gap:10px;margin-top:8px}
+.fgrid label{font-size:.84rem;font-weight:700;color:var(--sub);display:block;margin-bottom:3px}
+.imggrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.imgitem{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f3f1ea}
+.imgitem img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+.imgitem button{position:absolute;top:5px;right:5px;border:0;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;font-size:.75rem;padding:2px 7px}
+.imgitem span{position:absolute;left:5px;top:5px;background:var(--green);color:#fff;border-radius:6px;font-size:.72rem;padding:1px 7px}
+.imgmsg{font-size:.85rem;margin-top:8px;color:var(--sub)}
+.imgmsg.err{color:var(--warn)}
+.flow .fl{position:relative}
+.flow .fl label{font-size:.8rem;font-weight:700;color:var(--green-d);display:block;margin-bottom:3px}
+.flow .fl:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:34px;color:var(--sprout);font-weight:700}
+.flow textarea{font-size:.88rem;min-height:96px}
+
+/* 단계 이동 */
+.stepnav{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.stepnav button{border-radius:12px;padding:11px 20px;font-weight:600;border:1.5px solid var(--green);background:#fff;color:var(--green)}
+.stepnav button.next{background:var(--green);color:#fff;margin-left:auto}
+.stepnav button:hover{filter:brightness(.96)}
+
+.bigbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bigbtns button{border-radius:12px;padding:14px;font-weight:700;border:1.5px solid var(--green);background:#fff;color:var(--green)}
+.bigbtns button.main{background:var(--green);color:#fff}
+.bigbtns button small{display:block;font-weight:500;font-size:.78rem;opacity:.85}
+.reset{margin-top:12px;border:0;background:none;color:var(--sub);text-decoration:underline;font-size:.85rem}
+
+footer{text-align:center;color:var(--sub);font-size:.82rem;padding:10px 20px 40px}
+
+/* ===== 예시 모달 ===== */
+.modal{position:fixed;inset:0;background:rgba(20,30,25,.55);z-index:50;display:none;padding:24px}
+.modal.on{display:flex;align-items:flex-start;justify-content:center;overflow:auto}
+.sheet{background:var(--paper);border-radius:18px;max-width:1000px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.sheet-h{position:sticky;top:-24px;background:var(--green-d);color:#fff;border-radius:18px 18px 0 0;padding:14px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;z-index:2}
+.sheet-h b{margin-right:auto}
+.ex-tab{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:99px;padding:5px 14px;font-size:.86rem}
+.ex-tab.on{background:#fff;color:var(--green-d);font-weight:700}
+.x{background:none;border:0;color:#fff;font-size:1.4rem;line-height:1;padding:0 4px}
+.sheet-b{padding:20px 22px 26px}
+.ex-title{margin:0 0 4px;font-size:1.3rem}
+.ex-meta{color:var(--sub);font-size:.88rem;margin-bottom:16px}
+.ex-sec{font-weight:800;color:var(--green);margin:22px 0 8px;font-size:.95rem}
+.ex-row{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;margin-bottom:10px}
+.ex-main{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem}
+.ex-main .el{font-size:.78rem;font-weight:700;color:var(--sub);display:block;margin-bottom:2px}
+.ex-main p{margin:0 0 6px}
+.ex-main p:last-child{margin:0}
+.ex-note{background:var(--note);border:1px solid var(--note-line);border-radius:4px 12px 12px 12px;padding:10px 12px;font-size:.85rem;align-self:start;position:relative}
+.ex-note::before{content:"선생님 메모";display:block;font-size:.72rem;font-weight:800;color:#8a6a12;margin-bottom:2px}
+.ex-note:empty{visibility:hidden}
+.ex-table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:4px}
+.ex-table th,.ex-table td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+.ex-table th{background:var(--green-l);font-size:.8rem}
+
+#printView{display:none}
+
+/* ===== 반응형 ===== */
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:14px;padding-top:14px}
+  .nav{position:static;display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+  .nav-title,.nav .pct{display:none}
+  .nav button{width:auto;white-space:nowrap;padding:7px 10px;font-size:.85rem;background:var(--card);border:1px solid var(--line)}
+  .choices.c5{grid-template-columns:repeat(3,1fr)}
+  .pillars,.flow{grid-template-columns:1fr}
+  .flow .fl::after{display:none}
+  .ex-row{grid-template-columns:1fr}
+  .bigbtns{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .imggrid{grid-template-columns:repeat(3,1fr)}
+  .choices.c3,.choices.c2,.choices.c5,.pair,.rowgrid{grid-template-columns:1fr}
+  .topbar{padding:8px 12px}
+  .saved{display:none}
+}
+
+/* ===== 인쇄(PDF) ===== */
+@media print{
+  @page{size:A4;margin:14mm 13mm}
+  body{background:#fff;font-size:10.5pt;line-height:1.55}
+  .topbar,.progress,.layout,footer,.modal{display:none!important}
+  #printView{display:block!important}
+  .pv-head{border-bottom:2px solid #1f4d38;padding-bottom:6px;margin-bottom:10px}
+  .pv-head h1{font-size:15pt;margin:0}
+  .pv-head div{font-size:9.5pt;color:#444}
+  .pv-sec{margin-top:12px}
+  .pv-sec h2{font-size:11.5pt;background:#e4efe6;padding:3px 8px;margin:0 0 6px;break-after:avoid}
+  .pv-f{margin:0 0 7px;break-inside:avoid}
+  .pv-f .l{font-weight:700;font-size:9.5pt;color:#1f4d38}
+  .pv-f .v{white-space:pre-wrap;border-left:2px solid #cfd8d1;padding-left:8px}
+  .pv-f .v.blank{color:#999}
+  .pv-t{width:100%;border-collapse:collapse;font-size:9.5pt;margin-bottom:6px}
+  .pv-t th,.pv-t td{border:1px solid #999;padding:4px 6px;vertical-align:top;white-space:pre-wrap;text-align:left}
+  .pv-t th{background:#eef3ef}
+  .pv-t tr{break-inside:avoid}
+  .pv-f.pv-imgblock{break-inside:auto}
+  .pv-imgs.c3{grid-template-columns:1fr 1fr 1fr}
+  .pv-imgs.c3 img{max-height:75mm}
+  .pv-imgs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+  .pv-imgs img{width:100%;max-height:105mm;object-fit:contain;border:1px solid #ccc;break-inside:avoid}
+  .pv-sum{break-before:page}
+  .pv-sum h2{font-size:13pt;margin:0 0 8px;border-bottom:2px solid #1f4d38;padding-bottom:4px}
+  .pv-sum th{width:24%}
+  .pv-foot{margin-top:14px;font-size:8.5pt;color:#666;text-align:right}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#2f6b4f"/><path d="M17 27V15" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M17 17c0-5-4-8-9-8 0 5 4 8 9 8z" fill="#86b95a"/><path d="M17 15c0-4 3-7 8-7 0 4-3 7-8 7z" fill="#c4e29c"/></svg>
+    <div><b>말이 자라는 탐구 기록</b><small>화법과 언어 · 2학기 심화 탐구</small></div>
+  </div>
+  <span class="who" id="who">이름을 입력하세요</span>
+  <span class="saved" id="saved">자동 저장 대기</span>
+  <button class="tb-btn" id="btnEx">📖 완성 예시</button>
+  <button class="tb-btn" id="btnSaveTop">💾 파일로 저장</button>
+  <button class="tb-btn solid" id="btnPdfTop">PDF로 저장</button>
+</header>
+<div class="progress"><i id="bar"></i></div>
+
+<div class="layout">
+  <nav class="nav" id="nav" aria-label="단계"></nav>
+  <main id="main"></main>
+</div>
+
+<footer>만든 이 · 진화연 (서울 계성고 국어 교사)</footer>
+
+<div class="modal" id="exModal" role="dialog" aria-modal="true" aria-label="완성 예시">
+  <div class="sheet">
+    <div class="sheet-h">
+      <b>완성 예시 — 이렇게 쓰면 탐구가 깊어져요</b>
+      <button class="ex-tab on" data-ex="0">① 문법 · 문장</button>
+      <button class="ex-tab" data-ex="1">② 화법 · 발표와 연설</button>
+      <button class="x" id="exClose" aria-label="닫기">×</button>
+    </div>
+    <div class="sheet-b" id="exBody"></div>
+  </div>
+</div>
+
+<div id="printView"></div>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+
+<script>
+/* =========================================================
+   1. 영역 자료 (개념 카드 · 주제 예시 · 질문 틀)
+   ========================================================= */
+const TRACKS = {sci:'이과·자연', hum:'문과·인문사회', art:'예체능·융합'};
+const AREAS = [
+ {id:'speech', g:'화법', name:'발표와 연설',
+  concepts:[['청중 분석','청중의 관심·수준·요구를 파악해 내용과 표현을 정한다.'],
+            ['내용 조직','문제-해결, 원인-결과 등 목적에 맞는 짜임으로 내용을 배열한다.'],
+            ['설득 전략','이성적 설득(근거·자료), 감성적 설득(청중의 감정), 인성적 설득(말하는 이의 신뢰성)'],
+            ['준언어·비언어 표현','억양·속도·크기 / 표정·몸짓·시선'],
+            ['매체 자료 활용','그래프·사진·영상 등으로 내용을 효과적으로 전달한다.']],
+  topics:[
+   {t:'생성형 AI가 쓴 연설문과 사람이 쓴 연설문의 설득 전략 비교', tr:['sci','hum'], d:'같은 상황(졸업식, 기념식 등)의 실제 연설문과 AI로 만든 연설문', c:'이성적·감성적·인성적 설득', q:'같은 상황의 연설문에서 AI와 사람은 세 가지 설득 전략을 어떻게 다르게 배분하며, 그 차이는 청중에게 어떤 효과를 주는가?'},
+   {t:'기후 과학자는 불확실한 전망 수치를 청중에게 어떻게 전하는가', tr:['sci'], d:'기후 변화를 다룬 과학 강연·발표 영상', c:'청중 분석, 매체 자료 활용', q:'기후 과학 강연에서 발표자는 불확실성이 있는 전망 수치를 청중 수준에 맞추기 위해 어떤 표현과 매체 자료를 쓰는가?'},
+   {t:'같은 지식을 다룬 1분 숏폼과 긴 강연 영상의 내용 조직 차이', tr:['hum','art'], d:'같은 주제를 다룬 숏폼 영상과 긴 강연 영상', c:'내용 조직, 청중 분석', q:'같은 지식을 전하는 숏폼 영상과 긴 강연은 내용 조직 방식이 어떻게 다르며, 그 차이는 청중의 특성과 어떤 관련이 있는가?'}]},
+ {id:'discussion', g:'화법', name:'토의',
+  concepts:[['토의','공동의 문제를 여럿이 협력하여 해결하는 말하기'],
+            ['토의 절차','문제 확인 → 원인 분석 → 해결 방안 탐색 → 최선의 방안 선택'],
+            ['토의 유형','원탁 토의, 패널 토의, 심포지엄, 포럼'],
+            ['사회자와 참여자의 역할','사회자는 흐름을 정리·조정하고, 참여자는 근거를 들어 의견을 내고 타당성을 검토한다.']],
+  topics:[
+   {t:'아파트 지하 전기차 충전소 설치를 둘러싼 주민 토의에서 해결 방안이 선택되는 기준', tr:['sci','hum'], d:'관련 회의 기록, 보도 기사', c:'토의 절차, 최선의 방안 선택', q:'전기차 충전소 설치를 둘러싼 주민 토의에서 참여자들은 어떤 기준으로 해결 방안을 비교하고 선택했는가?'},
+   {t:'시민이 참여하는 공론화(숙의) 토의는 어떤 절차로 의견을 모으는가', tr:['hum'], d:'공론화 과정 자료집, 보도 기사', c:'토의 절차, 사회자의 역할', q:'공론화 토의는 참여자의 서로 다른 의견을 어떤 절차와 사회자의 진행으로 모아 가는가?'},
+   {t:'AI 챗봇을 참여자로 넣은 토의와 사람끼리 한 토의의 비교', tr:['sci'], d:'직접 진행하고 기록한 두 토의 (참여자 이름은 A, B처럼 적기)', c:'참여자의 역할, 토의 절차', q:'AI 챗봇이 참여한 토의에서 챗봇의 발언은 사람 참여자의 역할과 어떻게 다르며, 토의 절차에 어떤 영향을 주는가?'}]},
+ {id:'debate', g:'화법', name:'토론',
+  concepts:[['논제의 유형','사실 논제, 가치 논제, 정책 논제'],
+            ['토론의 구성','입론 → 반론 → 반대 신문'],
+            ['필수 쟁점','문제의 심각성, 해결 가능성, 이익과 비용'],
+            ['입증 책임과 반박','주장하는 쪽이 근거로 입증하고, 상대는 근거의 약점을 찾아 반박한다.']],
+  topics:[
+   {t:'청소년 SNS 이용 제한 정책을 둘러싼 토론의 필수 쟁점', tr:['hum'], d:'관련 토론 영상, 찬반 사설 (내 입장이 아니라 양측의 말하기를 분석)', c:'필수 쟁점, 입증 책임', q:'청소년 SNS 이용 제한을 다룬 토론에서 양측은 필수 쟁점을 어떤 근거로 다루며, 어느 쟁점에서 입증이 부족했는가?'},
+   {t:'자율 주행차 사고 책임 논쟁에서 쓰인 근거 자료의 유형과 신뢰성', tr:['sci'], d:'토론 영상, 전문가 칼럼', c:'입론과 반론, 입증 책임', q:'자율 주행차 사고 책임 논쟁에서 양측은 어떤 유형의 근거 자료를 쓰며, 반론은 그 근거의 어떤 약점을 공략하는가?'},
+   {t:'프로야구 자동 판정 시스템 도입 찬반 토론의 쟁점', tr:['art'], d:'방송 토론, 칼럼, 인터뷰', c:'논제의 유형, 반대 신문', q:'자동 판정 시스템을 둘러싼 논쟁은 가치 논제와 정책 논제 중 어디에 가까우며, 반대 신문에서 어떤 질문이 오가는가?'}]},
+ {id:'negotiation', g:'화법', name:'협상',
+  concepts:[['협상','이해관계가 대립하는 상대와 의견을 조정해 합의에 이르는 말하기'],
+            ['협상 단계','시작 단계 → 조정 단계 → 해결 단계'],
+            ['양보와 대안 제시','조건을 주고받거나 새로운 안을 내어 차이를 좁힌다.'],
+            ['상호 이익 전략','양측 모두 얻는 것이 있는 합의를 찾는다.']],
+  topics:[
+   {t:'기후 협약 합의문의 표현 하나를 둘러싼 협상', tr:['sci','hum'], d:'기후 협약 관련 보도와 합의문 (예: 석탄 발전 "중단"이 "단계적 감축"으로 바뀐 과정)', c:'양보와 대안 제시, 협상 단계', q:'기후 협상에서 합의문의 표현이 바뀌는 과정은 협상의 어느 단계에서 어떤 양보와 대안 제시로 이루어졌는가?'},
+   {t:'국가 간 관세 협상 보도에서 협상 단계별로 쓰인 표현', tr:['hum'], d:'협상 기간의 보도 기사, 공식 발표문 (내 입장이 아니라 협상의 말하기를 분석)', c:'협상 단계', q:'관세 협상 보도에 나타난 양측의 표현은 시작·조정·해결 단계에 따라 어떻게 달라지는가?'},
+   {t:'프로 스포츠 선수 계약 협상 보도에서 드러나는 상호 이익 전략', tr:['art'], d:'계약 협상 보도, 구단·선수 인터뷰', c:'상호 이익 전략, 양보와 대안 제시', q:'선수 계약 협상에서 양측은 어떤 대안을 제시해 서로의 이익을 맞추었는가?'}]},
+ {id:'conversation', g:'화법', name:'대화',
+  concepts:[['공감적 듣기','상대의 말을 판단하기보다 마음을 이해하며 듣기 — 소극적 들어주기(맞장구, 끝까지 듣기), 적극적 들어주기(요약·재진술, 감정 읽어 주기)'],
+            ['협력의 원리','양(필요한 만큼), 질(진실하게), 관련성(주제에 맞게), 태도(명확하게)'],
+            ['공손성의 원리','요령, 관용, 찬동, 겸양, 동의'],
+            ['자기 노출과 관계 형성','자신의 생각과 감정을 적절히 드러내 관계를 가깝게 만든다.']],
+  topics:[
+   {t:'AI 상담 챗봇의 공감 표현은 공감적 듣기인가', tr:['sci','hum'], d:'가상의 고민을 여러 챗봇에 똑같이 입력해 받은 응답 (실제 내 고민이나 개인 정보는 넣지 않기)', c:'공감적 듣기, 협력의 원리', q:'AI 챗봇의 공감 응답은 소극적·적극적 들어주기의 어떤 방식을 닮았으며, 사람의 공감적 듣기와 무엇이 다른가?'},
+   {t:'키오스크·AI 음성 주문과 직원과의 대화 비교: 고령 이용자 입장에서', tr:['hum'], d:'주문 과정 관찰 기록, 화면 안내 문구', c:'협력의 원리, 공손성의 원리', q:'키오스크와 AI 음성 주문의 안내는 협력의 원리와 공손성의 원리를 얼마나 지키며, 고령 이용자에게 어떤 어려움을 주는가?'},
+   {t:'공개 의료 상담 영상에서 의사의 요약·재진술', tr:['sci'], d:'방송·공공 기관의 의료 상담 영상', c:'적극적 들어주기', q:'의료 상담에서 의사의 요약·재진술은 환자의 말을 어떻게 정리하며, 상담에 어떤 효과를 주는가?'}]},
+ {id:'pron', g:'문법', name:'발음(음운)',
+  concepts:[['음운','뜻을 구별해 주는 소리의 가장 작은 단위 — 최소대립쌍으로 확인한다.'],
+            ['음절 구조','초성·중성·종성의 결합 방식'],
+            ['음운 변동','교체(비음화, 유음화, 구개음화, 된소리되기, 음절의 끝소리 규칙), 탈락(자음군 단순화 등), 첨가(ㄴ 첨가), 축약(거센소리되기)'],
+            ['표준 발음법','표준어의 실제 발음을 따르되 국어의 전통성과 합리성을 고려한다.']],
+  topics:[
+   {t:'자동 자막(음성 인식)이 틀리는 지점은 음운 변동과 관련 있는가', tr:['sci'], d:'영상 자동 자막의 오류 사례', c:'비음화, 연음, ㄴ 첨가 등 음운 변동', q:'자동 자막의 오류 가운데 음운 변동과 관련된 것은 어떤 유형이며, 왜 그런 오류가 생기는가?'},
+   {t:'AI 음성 합성·AI 커버곡의 어색한 발음 분석', tr:['sci','art'], d:'AI 합성 음성 낭독, AI 커버곡의 발음', c:'음운 변동, 표준 발음법', q:'AI 합성 음성이 어색하게 들리는 발음은 어떤 음운 변동을 적용하지 못한 결과인가?'},
+   {t:'"카페[까페]", "버스[뻐스]": 외래어의 실제 발음과 표기의 차이', tr:['hum'], d:'방송·일상 대화에서 들리는 외래어 발음', c:'된소리되기, 표준 발음', q:'외래어의 첫소리를 된소리로 발음하는 현상은 어떤 단어에서 나타나며, 표기와 실제 발음의 차이는 왜 생기는가?'}]},
+ {id:'word', g:'문법', name:'단어',
+  concepts:[['형태소','뜻을 가진 가장 작은 말의 단위 — 자립/의존, 실질/형식'],
+            ['단어의 짜임','단일어 / 복합어(합성어, 파생어)'],
+            ['품사','명사·대명사·수사, 동사·형용사, 관형사·부사, 조사, 감탄사'],
+            ['새말의 형성','합성, 파생, 줄임 등으로 새로 만들어진 말'],
+            ['어휘의 종류','고유어, 한자어, 외래어']],
+  topics:[
+   {t:'다듬은 말은 살아남는가: 다듬은 말과 원래 외래어의 사용 횟수 비교', tr:['sci','hum'], d:'뉴스 검색으로 센 다듬은 말과 원래 외래어의 사용 횟수', c:'어휘의 종류(고유어·한자어·외래어), 새말', q:'다듬은 말과 원래 외래어가 기사에서 쓰이는 횟수는 어떻게 다르며, 살아남는 다듬은 말에는 어떤 공통점이 있는가?'},
+   {t:'"심심한 사과"·"금일" 문해력 논란 속 한자어 분석', tr:['hum'], d:'논란이 된 어휘 사례와 관련 기사', c:'한자어, 형태소', q:'문해력 논란이 된 한자어는 어떤 형태소로 이루어져 있으며, 고유어와 소리가 같아 생기는 오해에는 어떤 유형이 있는가?'},
+   {t:'생성형 AI 분야 새말의 형성 방식', tr:['sci'], d:'AI 관련 기사·누리집에서 모은 새말', c:'합성어·파생어, 외래어', q:'생성형 AI 분야의 새말은 주로 어떤 방식으로 만들어지며, 외래어와 우리말 요소는 어떻게 결합하는가?'}]},
+ {id:'sentence', g:'문법', name:'문장',
+  concepts:[['문장 성분','주성분(주어·서술어·목적어·보어), 부속 성분(관형어·부사어), 독립 성분(독립어)'],
+            ['문장의 짜임','홑문장 / 겹문장(이어진문장, 안은문장)'],
+            ['문장의 표현 ①','종결 표현, 높임 표현, 시간 표현'],
+            ['문장의 표현 ②','피동·사동 표현, 부정 표현, 인용 표현']],
+  topics:[
+   {t:'사건·사고 보도문의 피동 표현과 흐려지는 책임 주체', tr:['hum'], d:'같은 사건을 다룬 여러 언론사의 보도문', c:'피동 표현, 문장 성분', q:'사건·사고 보도문의 피동 표현은 행위의 주체를 어떻게 드러내거나 감추며, 언론사마다 어떤 차이가 있는가?'},
+   {t:'개인 정보 처리 동의서는 왜 읽히지 않는가', tr:['sci','hum'], d:'여러 서비스의 개인 정보 처리 동의서 문장', c:'문장의 짜임(안은문장, 이어진문장)', q:'개인 정보 처리 동의서의 문장 짜임은 이해를 어떻게 방해하며, 어떻게 고쳐 쓸 수 있는가?'},
+   {t:'AI 챗봇 응답의 종결·높임 표현 일관성', tr:['sci'], d:'여러 챗봇에 같은 질문을 해서 받은 응답', c:'종결 표현, 높임 표현', q:'AI 챗봇의 응답에서 종결 표현과 높임 표현은 얼마나 일관되게 쓰이며, 바뀌는 지점에는 어떤 이유가 있는가?'},
+   {t:'공연·전시 안내와 서비스 현장의 사물 높임', tr:['art'], d:'공연장·전시장 안내 방송과 안내문', c:'높임 표현', q:'공연·전시 안내에 나타나는 사물 높임은 어떤 상황에서 쓰이며, 왜 생기는가?'}]},
+ {id:'discourse', g:'문법', name:'담화',
+  concepts:[['담화의 구성 요소','화자, 청자, 내용(발화), 맥락'],
+            ['응집성과 응결성','응집성: 내용이 주제를 중심으로 긴밀하게 이어지는 성질 / 응결성: 지시·대용·접속 표현 등 형식적 장치로 이어지는 성질'],
+            ['언어의 공공성','표현의 정확성·적절성·공정성, 존중과 배려의 언어']],
+  topics:[
+   {t:'산불·폭염·호우 재난 문자의 정확성과 적절성', tr:['sci','hum'], d:'재난 문자 사례 (지역·날짜 기록)', c:'언어의 공공성, 응결성', q:'재난 문자는 정확성과 적절성을 얼마나 갖추었으며, 짧은 글 안에서 응결성은 어떻게 확보되는가?'},
+   {t:'사람이 쓴 기사와 AI 요약문의 응집성·응결성 비교', tr:['sci'], d:'같은 기사의 원문과 AI 요약문', c:'응집성, 응결성', q:'AI 요약문은 원문 기사에 비해 지시·접속 표현을 어떻게 쓰며, 그 결과 응집성은 어떻게 달라지는가?'},
+   {t:'이주배경 주민을 위한 공공 안내문의 존중과 배려의 언어', tr:['hum'], d:'지자체·공공 기관의 다국어·쉬운 우리말 안내문', c:'존중과 배려의 언어, 표현의 적절성', q:'이주배경 주민을 위한 공공 안내문은 존중과 배려의 언어를 어떻게 실현하며, 부족한 점은 무엇인가?'}]},
+ {id:'history', g:'문법', name:'국어사',
+  concepts:[['국어의 시대 구분','고대 국어, 중세 국어, 근대 국어, 현대 국어'],
+            ['훈민정음 제자 원리','상형, 가획, 합용 등'],
+            ['중세 국어의 표기와 음운','이어적기, 방점 / ㆍ, ㅿ, 어두 자음군'],
+            ['중세 국어의 문법','주격 조사, 높임 선어말 어미 등'],
+            ['어휘의 의미 변화','의미의 확대·축소·이동']],
+  topics:[
+   {t:'휴대 전화 한글 자판에 살아 있는 훈민정음 제자 원리', tr:['sci'], d:'여러 한글 자판 방식(천지인 등)의 입력 체계', c:'가획, 합용', q:'휴대 전화 한글 자판의 입력 방식에는 훈민정음 제자 원리가 어떻게 적용되어 있으며, 그 원리는 입력 효율과 어떤 관련이 있는가?'},
+   {t:'사극 대사 말투는 실제 중세 국어와 얼마나 닮았나', tr:['hum','art'], d:'사극 대사와 중세 국어 문헌 예문', c:'중세 국어 문법, 높임 표현', q:'사극 대사의 말투는 중세 국어의 문법 특징을 얼마나 반영하며, 현대 시청자를 위해 어떻게 바뀌었는가?'},
+   {t:'해례본 글꼴과 현대 한글 글꼴 디자인 비교', tr:['art'], d:'훈민정음 해례본 글자 모양과 현대 글꼴', c:'제자 원리', q:'현대 한글 글꼴 디자인은 해례본 글자의 제자 원리를 어떻게 이어받거나 바꾸었는가?'}]}
+];
+const AREA = id => AREAS.find(a=>a.id===id);
+
+/* =========================================================
+   2. 단계 · 칸 정의
+   ========================================================= */
+const MODE = {basic:{name:'기본 탐구', rows:3, shake:1, link:0}, deep:{name:'심화 탐구', rows:5, shake:2, link:1}};
+const H = (formula, coach) => ({formula, coach});
+
+const STEPS = [
+ {id:'start', nav:'시작하기', kicker:'시작하기', title:'탐구를 시작하기 전에',
+  desc:'나에 대한 정보와 탐구할 영역, 탐구 방식을 고릅니다.',
+  blocks:[
+   {type:'html', html:`
+    <div class="intro">
+      <h3>이 기록지는 무엇을 하나요?</h3>
+      <p style="margin:0">2학기 화법과 언어 수업에서 배운 내용 가운데 하나를 골라, <b>나의 진로·관심사와 연결해 더 깊이 파고드는 기록</b>입니다. 핵심은 <b>수업에서 배운 개념을 도구로 삼아 실제 말과 글을 분석하는 것</b>이에요.</p>
+      <div class="pillars">
+        <div class="pillar"><b>① 개념이 도구가 되었나</b>수업 개념으로 자료를 들여다보았는가</div>
+        <div class="pillar"><b>② 직접 모은 자료인가</b>실제 말·글 자료를 모아 하나하나 분석했는가</div>
+        <div class="pillar"><b>③ 교과서를 넘어섰나</b>배운 설명에 들어맞지 않는 지점까지 찾아냈는가</div>
+      </div>
+      <div class="flowmap"><b style="margin-right:4px">탐구의 흐름</b><span>수업에서 출발</span><em>→</em><span>내 관심과 만나 주제 정하기</span><em>→</em><span>질문 세우기</span><em>→</em><span>언어 자료 분석</span><em>→</em><span>흔들어 보기</span><em>→</em><span class="hl">넓히기: 다른 배움과 잇기 · 진로에 적용하기</span></div>
+    </div>
+    <div class="callout"><b>꼭 화법과 언어 수업과 연결해서 쓰세요</b>이 기록은 진로 조사가 아니라 <b>화법과 언어 탐구</b>예요. 관심 분야의 지식을 정리하는 대신, <mark>그 분야의 말과 글을 수업에서 배운 화법·문법 개념으로 분석</mark>하세요.<br>예) 의학에 관심이 있다면 질병 정보를 정리하는 것이 아니라, 진료 대화·약 안내문·의학 용어를 화법·문법 개념으로 분석해요.</div>`},
+   {type:'pair', items:[
+     {k:'sid', type:'text', label:'학번', ph:'예: 20315', req:true},
+     {k:'sname', type:'text', label:'이름', ph:'이름', req:true}]},
+   {k:'track', type:'radio', label:'계열', req:true, cols:'c3', hint:'고른 계열에 맞는 주제 예시가 나타나요. 다른 계열 예시도 볼 수 있어요.',
+    opts:[['sci','이과·자연'],['hum','문과·인문사회'],['art','예체능·융합']]},
+   {k:'area', type:'area', label:'탐구할 영역', req:true, hint:'2학기에 배운 화법·문법 영역 가운데 하나를 골라요.'},
+   {k:'mode', type:'radio', label:'탐구 방식', req:true, cols:'c2', hint:'나중에 바꿀 수 있어요. 바꾸면 필요한 분량도 함께 바뀌어요.',
+    opts:[['basic','기본 탐구','분석 3개 이상 · 흔들어 보기 1개 이상'],
+          ['deep','심화 탐구','분석 5개 이상 · 흔들어 보기 2개 이상 · 다른 배움과 잇기 1개 이상 · 선행 자료와 견주기']]},
+   {type:'html', html:`
+    <div class="callout"><b>저장은 이렇게 돼요</b>
+      <ul><li>쓰는 내용은 <b>이 기기의 이 브라우저</b>에 자동 저장돼요.</li>
+      <li>다른 기기(학교 ↔ 집)에서 이어 쓰려면 위쪽 <b>💾 파일로 저장</b>을 눌러 파일을 받아 두고, 다른 기기에서 <b>제출하기 → 파일 불러오기</b>로 여세요.</li>
+      <li>브라우저 기록을 지우면 자동 저장 내용도 지워질 수 있으니, 쓰는 중간중간 파일로 저장해 두면 안전해요.</li></ul></div>`}
+  ]},
+
+ {id:'s0', nav:'STEP 0 · 수업에서 출발', kicker:'STEP 0', title:'수업에서 출발하기',
+  desc:'수업에서 배운 개념을 다시 꺼내고, 내 진로·관심 분야와 만나는 지점을 찾아 탐구 주제를 정해요.',
+  blocks:[
+   {type:'concept'},
+   {k:'c_concept', type:'area', label:'탐구의 출발점이 될 수업 개념', req:true, rows:3, skill:'개념 이해',
+    hint:'개념 이름과 뜻을 내 말로 풀어 쓰세요. 개념은 1~2개면 충분해요.',
+    ph:'예: 피동 표현 — 주어가 다른 대상의 행동을 입게 됨을 나타내는 표현. 피동문으로 바꾸면 행동한 사람이 문장에서 빠지기도 한다.',
+    help:H('개념 이름 + 내 말로 풀이 + 수업에서 본 예 하나',['이 개념을 처음 듣는 친구에게 한 문장으로 설명한다면?','비슷한 개념과는 어떻게 구별되나요?'])},
+   {k:'c_scene', type:'area', label:'기억에 남는 수업 장면', req:true, rows:3, skill:'학습 내용 재구성',
+    hint:'교과서·학습지의 예문, 수업 활동, 문제 풀이 등 이 개념을 만난 구체적인 장면을 떠올려요.',
+    ph:'예: 피동 표현을 배우며 능동문을 피동문으로 바꾸어 보았을 때, 행동한 사람이 문장에서 빠질 수 있다는 것을 확인했다.',
+    help:H('[언제·어떤 활동]에서 [어떤 예문·내용]을 다루었다.',['그 장면에서 가장 인상 깊었던 예문은?','그때 헷갈렸거나 새로웠던 점은?'])},
+   {k:'c_wonder', type:'area', label:'그때 생긴 궁금증이나 흥미', req:true, rows:3, skill:'문제 발견',
+    ph:'예: 감기약 설명서를 읽는데 누가 무엇을 하라는 것인지 한 번에 이해되지 않았다. 그 까닭이 문법과 관련 있을지 궁금했다.',
+    help:H('[수업 내용]을 배우며 / [일상의 경험]을 하며 → [이런 점]이 궁금해졌다.',['수업에서 배운 설명이 실제 생활에서도 그대로 통할까?','수업 예문이 아닌 진짜 자료에서는 어떻게 나타날까?'])},
+   {k:'c_career', type:'text', label:'나의 희망 진로·관심 분야', req:true, ph:'예: 약사 / 마케팅 기획 / 게임 개발 / 사회 문제'},
+   {k:'c_link', type:'area', label:'진로·관심 분야와 만나는 지점', req:true, rows:3, skill:'개념의 전이',
+    hint:'그 분야의 어떤 말·글에서 이 개념이 작동하는지 찾아요.',
+    ph:'예: 약사는 복약 지도로 약 먹는 방법을 설명한다. 약 안내문의 문장이 어렵다면 그 원인을 문법으로 찾아 고칠 수 있을 것이다.',
+    help:H('[분야]에서는 [개념]이 [어떤 말·글]에서 나타난다. 그래서 [이런 점]을 탐구할 가치가 있다.',['그 분야 사람들은 어떤 말하기·글쓰기를 자주 하나요?','그 말·글이 잘못 쓰이면 누가 어떤 곤란을 겪을까요?'])},
+   {type:'sub', text:'나의 탐구 주제 정하기'},
+   {type:'topics'},
+   {k:'c_topic', type:'text', label:'나의 탐구 주제', req:true, skill:'주제 설정',
+    hint:'위에서 적은 개념·궁금증·관심 분야를 한 줄로 묶어요. 주제 예시를 그대로 옮기지 말고, 내 관심에 맞게 바꾸거나 예시에 없는 주제를 직접 찾아 정해요.',
+    ph:'예: 약 복용 안내문의 문장은 왜 읽기 어려운가',
+    help:H('[관심 분야의 말·글] + [수업 개념] + [궁금한 점]',['이 주제에서 "수업 개념"이 보이나요?','이 주제로 내가 직접 모을 수 있는 말·글 자료가 있나요?'])}
+  ]},
+
+ {id:'s1', nav:'STEP 1 · 탐구 질문', kicker:'STEP 1', title:'탐구 질문 세우기',
+  desc:'궁금증을 키워 내가 직접 모은 자료로 답할 수 있는 질문으로 다듬어요.',
+  blocks:[
+   {type:'topicrem'},
+   {type:'html', html:`<div class="callout"><b>질문은 내 주제에 맞게 직접 만들어요</b>STEP 0 주제 예시 카드의 질문은 <b>참고용</b>이에요. 그대로 옮기지 말고, 아래 순서대로 질문을 키워 가며 내 주제에 맞는 질문을 만드세요.<br>확인(무엇이 있나) → 원인·비교(왜, 어떻게 다른가) → 평가·적용(어떤 영향을 주나, 어떻게 고칠까)</div>`},
+   {k:'q_idea1', type:'text', label:'떠오른 질문 ①', req:true, ph:'무엇인가? 어떠한가?'},
+   {k:'q_idea2', type:'text', label:'떠오른 질문 ②', ph:'왜 그런가? 어떻게 다른가?'},
+   {k:'q_idea3', type:'text', label:'떠오른 질문 ③', ph:'어떤 영향을 주는가? 어떻게 바꿀 수 있는가?',
+    help:H('①은 확인, ②는 원인·비교, ③은 평가·적용 질문으로 써 보세요.',['예) 약 안내문에 피동 표현이 많은가? → 왜 피동 표현을 쓰는가? → 독자의 이해에 어떤 영향을 주며, 어떻게 고쳐 쓸 수 있는가?'])},
+   {k:'q_final', type:'area', label:'최종 탐구 질문', req:true, rows:2, skill:'문제 설정',
+    ph:'예: 일반의약품 안내문의 문장에서 안은문장과 피동 표현은 독자의 이해에 어떤 영향을 주며, 어떻게 고쳐 쓸 수 있는가?'},
+   {k:'q_chk', type:'checks', label:'질문 점검', hint:'네 가지에 모두 해당하면 좋은 탐구 질문이에요.',
+    items:[['q_chk1','질문 안에 수업 개념의 이름이 들어 있다'],
+           ['q_chk2','"예/아니요"로 끝나지 않고 설명을 요구한다'],
+           ['q_chk3','내가 직접 모을 수 있는 자료로 답할 수 있다'],
+           ['q_chk4','검색 한 번으로 답이 나오지 않는다']]},
+   {k:'q_reason', type:'area', label:'이 질문을 고른 까닭', req:true, rows:3, skill:'탐구 동기',
+    ph:'예: 피동 표현이 행동 주체를 숨긴다는 수업 내용이, 약을 먹는 사람이 해야 할 행동을 흐리게 만드는지 직접 확인하고 싶었다.'}
+  ]},
+
+ {id:'s2', nav:'STEP 2 · 언어 자료 분석', kicker:'STEP 2', title:'언어 자료 분석하기',
+  desc:'분석할 자료와 개념을 정하고, 직접 모은 말·글 자료를 수업 개념으로 하나씩 분석해요.',
+  blocks:[
+   {type:'sub', text:'2-1 분석 준비'},
+   {k:'plan_data', type:'area', label:'분석할 언어 자료 (자료명과 출처)', req:true, rows:4, skill:'자료 선정',
+    hint:'자료마다 번호를 붙여 자료명과 출처를 적어요. 분석표에서는 이 번호로 자료를 가리켜요.',
+    ph:'① A 감기약 첨부 문서 — 제조사 누리집\n② B 해열제 첨부 문서 — 제품 상자 안 설명서\n③ …'},
+   {k:'plan_criteria', type:'area', label:'분석에 쓸 수업 개념', req:true, rows:4, skill:'개념 적용',
+    hint:'자료를 볼 때 쓸 수업 개념 1~3개와, 그 개념으로 무엇을 살펴볼지 적어요.',
+    ph:'피동 표현 → 문장에 행동하는 사람이 드러나는지 본다\n문장의 짜임 → 안은문장이 얼마나 길게 이어지는지 본다\n종결 표현 → 지시가 어떤 말투로 끝나는지 본다',
+    help:H('수업 개념 → 이 개념으로 살펴볼 것',['개념 카드에서 내 질문과 이어지는 개념은 무엇인가요?','이 개념으로 자료를 보면 무엇을 확인할 수 있나요?'])},
+   {type:'html', html:`<div class="callout warn"><b>자료를 모을 때 꼭 지켜요</b><ul>
+     <li>자료 목록에 자료명과 출처(매체, 날짜, 누리집 주소 등)를 적어요.</li>
+     <li>가족·친구·주변 사람의 말을 자료로 쓸 때는 <b>이름 등 누구인지 알 수 있는 정보를 지우고</b> A, B처럼 적어요.</li>
+     <li>필요한 부분만 짧게 옮겨 적어요.</li></ul></div>`},
+   {type:'sub', text:'2-2 분석표'},
+   {type:'rows'},
+   {type:'sub', text:'2-3 선행 자료와 견주기', badge:'prior'},
+   {type:'html', html:`<p class="hint" style="margin-top:-4px">국립국어원 누리집 자료, 학술 논문(RISS·KCI 검색), 신문 기사, 관련 책 등에서 내 주제를 먼저 다룬 자료를 찾아 내 분석과 견주어요.</p>`},
+   {k:'prior_src', type:'area', label:'찾은 선행 자료', rows:2, req:'deep', skill:'자료 탐색',
+    ph:'자료 제목, 쓴 사람·기관, 출처'},
+   {k:'prior_cmp', type:'area', label:'내 분석과 같은 점 · 다른 점', rows:3, req:'deep', skill:'비판적 읽기',
+    ph:'예: 선행 자료처럼 피동 표현이 이해를 늦추는 경우가 있었다. 다만 내 자료에서는 피동 표현보다 주어가 아예 없는 문장이 더 많았다.'}
+  ]},
+
+ {id:'check', nav:'자기 점검', kicker:'중간 점검', title:'잠깐, 스스로 점검해요',
+  desc:'STEP 3로 넘어가기 전에 분석이 제대로 되었는지 확인하고 고쳐요.',
+  blocks:[
+   {k:'chk', type:'checks', label:'점검 목록', req:'all', items:[
+     ['chk1','최종 탐구 질문에 수업 개념이 들어 있다'],
+     ['chk2','분석표의 모든 분석에 "적용한 개념"을 적었다'],
+     ['chk3','분석할 언어 자료 목록에 자료명과 출처를 모두 적었다'],
+     ['chk4','분석이 자료를 옮겨 적는 데서 멈추지 않고 "왜, 어떻게"를 설명한다'],
+     ['chk5','모은 자료가 최종 탐구 질문에 답할 수 있다']]},
+   {k:'chk_fix', type:'area', label:'점검하며 고친 점', req:true, rows:3, skill:'자기 조정',
+    hint:'무엇이 부족했고, 어떻게 고쳤는지 적어요. 고칠 것이 없었다면 가장 자신 있는 분석과 그 까닭을 적어요.',
+    ph:'예: 처음에는 "적용한 개념" 칸을 비워 둔 자료가 있었다. 기준 1~3 가운데 무엇으로 보았는지 모두 채우고, 분석이 겹치는 자료 1개를 다른 자료로 바꾸었다.'}
+  ]},
+
+ {id:'s3', nav:'STEP 3 · 발견과 확장', kicker:'STEP 3', title:'발견하고, 흔들어 보고, 넓히기',
+  desc:'분석에서 발견한 것을 정리하고, 그 발견을 흔들어 본 뒤, 다른 배움과 잇고 진로·관심 분야에 적용해요.',
+  blocks:[
+   {type:'sub', text:'3-1 발견과 해석'},
+   {type:'html', html:`<div class="callout"><b>발견은 세 칸으로 나누어 써요</b><b>발견한 것</b>에는 "흥미로웠다" 같은 느낌이 아니라 <mark>"~이다"처럼 분석으로 알게 된 사실</mark>을 한 문장으로 써요. <b>근거</b>에는 어떤 분석에서 나왔는지와 숫자를, <b>해석</b>에는 왜 그런지, 그것이 무엇을 뜻하는지를 써요.</div>`},
+   {type:'finds'},
+   {type:'sub', text:'3-2 흔들어 보기', badge:'shake'},
+   {type:'html', html:`<p class="hint" style="margin-top:-4px">내 발견을 일부러 흔들어 보는 단계예요. 탐구가 가장 깊어지는 곳이니 진지하게 써 보세요.</p>`},
+   {type:'shake'},
+   {type:'sub', text:'3-3 다른 배움과 잇기', badge:'link'},
+   {type:'html', html:`<p class="hint" style="margin-top:-4px">이번 탐구를 이전에 배운 것, 다른 과목, 앞으로의 탐구와 이어 보아요. 어떻게 이어지는지 구체적으로 쓸수록 좋아요.</p>`},
+   {type:'links'},
+   {type:'sub', text:'3-4 탐구의 한계'},
+   {k:'limit', type:'area', label:'탐구의 한계와 보완 방법', req:true, rows:3, skill:'성찰',
+    ph:'예: 5개 제품만 보았고, 독자가 실제로 얼마나 이해하는지는 재지 못했다. 원문과 고친 문장을 읽는 시간을 비교해 보면 보완할 수 있다.'},
+   {type:'sub', text:'3-5 진로·관심 분야에 적용하기'},
+   {k:'apply_type', type:'select', label:'결과물의 종류', req:true,
+    opts:['','고쳐 쓰기안','작성 가이드라인·체크리스트','카드 뉴스·인포그래픽','제안하는 글','발표·연설 개요','대화·협상 대본 설계','기타']},
+   {k:'apply_body', type:'area', label:'결과물 (또는 결과물 설명)', req:true, rows:7, skill:'표현과 적용',
+    hint:'진로·관심 분야의 사람이 실제로 쓸 수 있는 결과물을, 탐구에서 얻은 국어 지식으로 만들어요. 결과물을 이미지로 넣는다면 여기에는 결과물의 내용과 그 안에 쓴 국어 원리를 설명해요.',
+    ph:'예: [고쳐 쓰기안]\n원문: 이 약은 식후 30분에 복용되어야 한다.\n고친 문장: 식사하고 30분 뒤에 드세요.\n고쳐 쓰기 원칙: ① 행동하는 사람을 드러낸다 ② 한 문장에 행동 하나 ③ ...',
+    help:H('결과물 + 그 결과물에 쓴 국어 원리',['이 결과물을 실제로 쓸 사람은 누구인가요?','어떤 수업 개념이 이 결과물에 녹아 있나요?'])},
+   {type:'images'},
+   {k:'apply_sepbox', type:'checks', label:'따로 첨부하는 결과물', hint:'영상처럼 이미지로 넣을 수 없는 결과물은 리로스쿨에 기록지 PDF와 함께 따로 첨부하고, 여기에 표시해요.',
+    items:[['apply_sep','이미지로 넣을 수 없는 결과물을 리로스쿨에 따로 첨부했다']]},
+   {k:'apply_file', type:'text', label:'따로 첨부한 파일 이름', ph:'예: 20315_홍길동_발표영상.mp4'}
+  ]},
+
+ {id:'sum', nav:'종합 정리', kicker:'정리', title:'탐구를 한눈에 정리하기',
+  desc:'탐구의 흐름을 짧게 정리하고, 달라진 생각과 다음 질문을 적어요.',
+  blocks:[
+   {type:'flow'},
+   {k:'change', type:'area', label:'탐구 전과 후, 달라진 생각', req:true, rows:3, skill:'성찰',
+    ph:'예: 처음에는 피동 표현만 문제라고 생각했지만, 주어를 생략하는 습관과 딱딱한 종결 표현이 함께 작용한다는 것을 알게 되었다.'},
+   {k:'next', type:'area', label:'다음에 이어서 탐구하고 싶은 질문', req:true, rows:2, skill:'지적 호기심',
+    ph:'예: 노인을 위한 안내문과 어린이 보호자를 위한 안내문은 문장 짜임이 어떻게 다를까?'},
+   {k:'summary', type:'area', label:'탐구 한 줄 요약', req:true, rows:4, max:250, skill:'요약과 표현', drafter:true,
+    hint:'계기 → 방법 → 발견 → 잇기·적용 순서로 150~250자 정도로 써요. 아래 버튼으로 흐름 칸을 이어 붙인 초안을 만든 뒤 다듬어도 좋아요.',
+    ph:'예: 약 복용 안내문이 읽기 어려운 까닭을 궁금해하며, 일반의약품 5종의 안내 문장 30개를 문장의 짜임·피동 표현·종결 표현 기준으로 분석함. ...'}
+  ]},
+
+ {id:'submit', nav:'제출하기', kicker:'마무리', title:'제출하기',
+  desc:'빠진 칸을 확인하고 PDF로 저장해 선생님이 안내한 곳에 제출해요.',
+  blocks:[
+   {type:'auto'},
+   {k:'sub', type:'checks', label:'마지막 약속', req:'all', items:[
+     ['sub1','다른 사람의 글을 그대로 옮기지 않았고, 가져온 내용은 출처를 밝혔다'],
+     ['sub2','주변 사람을 알아볼 수 있는 정보(이름 등)를 지웠다']]},
+   {type:'html', html:`
+    <div class="bigbtns">
+      <button class="main" data-act="pdf">PDF로 저장<small>인쇄 창에서 "PDF로 저장" 선택</small></button>
+      <button data-act="save">💾 파일로 저장<small>다른 기기에서 이어 쓰기용</small></button>
+      <button data-act="load">📂 파일 불러오기<small>저장해 둔 파일 열기</small></button>
+    </div>
+    <div class="callout" style="margin-top:14px"><b>PDF 저장 방법</b>
+      <ul><li><b>PDF로 저장</b>을 누르면 인쇄 창이 열려요. 대상(프린터)을 <b>PDF로 저장</b>으로 바꾸고 저장하세요.</li>
+      <li>파일 이름은 <b>학번_이름_탐구기록</b>처럼 저장하면 좋아요.</li>
+      <li>PDF 마지막 쪽에 선생님 확인용 요약이 자동으로 붙어요.</li></ul></div>
+    <button class="reset" data-act="reset">모든 내용 지우고 처음부터 쓰기</button>`}
+  ]}
+];
+
+const SHAKES = [
+ ['shake_a','교과서 설명에서 벗어나는 사례','수업에서 배운 설명으로 깔끔하게 설명되지 않는 자료가 있었나요? 그 자료는 어떻게 이해해야 할까요?'],
+ ['shake_b','자료끼리 어긋나는 지점','같은 기준으로 보았는데 다른 결과가 나온 자료가 있나요? 왜 그럴까요?'],
+ ['shake_c','조건을 바꿔 보기','청중·매체·시대·분야가 달라지면 내 발견은 그대로일까요?'],
+ ['shake_d','내 결론을 의심하는 사람에게 답하기','"자료가 적어서 그런 것 아니야?", "다른 까닭도 있지 않을까?" 같은 물음에 어떻게 답할까요?']
+];
+const FLOW = [['flow1','계기'],['flow2','질문'],['flow3','방법'],['flow4','발견'],['flow6','잇기'],['flow5','적용']];
+const LINKS = [
+ ['link_a','이전 배움과 잇기','1학년 국어, 1학기 수업, 예전에 했던 탐구와 이번 탐구를 이어 보아요.','예: 1학년 국어에서 배운 매체 자료의 신뢰성 평가 방법을 토론의 근거 자료 분석에 다시 적용했다. 그 결과 …'],
+ ['link_b','다른 과목과 잇기','다른 과목에서 배운 개념과 견주거나 함께 써 보아요. (예: 문장 – 영어의 수동태 / 발음 – 물리·정보의 음성 신호 / 국어사 – 한국사의 세종 시대 / 토의·토론 – 사회·윤리의 공론장)','예: 영어의 수동태와 견주어 보니, 영어 안내문은 명령문으로 행동하는 사람을 바로 겨냥했다. 국어 안내문이 …'],
+ ['link_c','앞으로 잇기','이 탐구를 이어 갈 다음 탐구를 자료와 방법까지 구체적으로 계획해요.','예: 같은 기준으로 노인용 안내문과 어린이 보호자용 안내문을 비교해, 독자에 따라 문장 짜임이 어떻게 달라지는지 탐구하고 싶다. 자료는 …']];
+const FINDS = [
+ {n:1, w:'예: 약 안내문에는 약을 먹는 사람이 드러나지 않는 문장이 많다.', e:'예: 분석 1, 4 / 30문장 중 18문장', m:'예: 안내문이 "약"을 주어로 삼거나 주어를 생략해 설명하다 보니, 독자가 자기가 해야 할 행동으로 받아들이기 어렵다.'},
+ {n:2, w:'두 번째로 알게 된 사실', e:'어떤 분석에서, 몇 개 중 몇 개', m:'왜 그런가, 무엇을 뜻하나'},
+ {n:3, w:'세 번째로 알게 된 사실', e:'어떤 분석에서, 몇 개 중 몇 개', m:'왜 그런가, 무엇을 뜻하나'}];
+const ROWF = [['src','자료 번호'],['quote','분석할 부분 (원문)'],['concept','적용한 개념·기준'],['analysis','분석 — 무엇이 보이고, 왜 그런가'],['doubt','남은 의문']];
+
+/* =========================================================
+   3. 상태 · 저장
+   ========================================================= */
+const KEY = 'malja-tamgu-record-v1';
+let S = {f:{}, rows:[], step:'start', imgs:[]};
+try{ const raw = localStorage.getItem(KEY); if(raw){ const o = JSON.parse(raw); if(o && o.f) S = Object.assign({f:{},rows:[],step:'start',imgs:[]}, o);} }catch(e){}
+const v = k => (S.f[k] ?? '');
+const filled = k => String(v(k)).trim().length > 0;
+const mode = () => MODE[v('mode')] || MODE.basic;
+let saveT;
+function save(){
+  clearTimeout(saveT);
+  document.getElementById('saved').textContent = '저장 중…';
+  saveT = setTimeout(()=>{
+    try{ localStorage.setItem(KEY, JSON.stringify(S));
+      const d = new Date(); document.getElementById('saved').textContent = `자동 저장됨 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    }catch(e){ document.getElementById('saved').textContent = '자동 저장 안 됨 — 파일로 저장하세요'; }
+  }, 400);
+}
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* =========================================================
+   4. 화면 그리기
+   ========================================================= */
+function reqMark(f){
+  if(f.req===true || f.req==='all') return '<span class="req">필수</span>';
+  if(f.req==='deep') return '<span class="req mode-dep" data-deep="심화 필수" data-basic="">심화 필수</span><span class="opt mode-dep" data-deep="" data-basic="선택">선택</span>';
+  return '<span class="opt">선택</span>';
+}
+function helpHtml(h){
+  if(!h) return '';
+  return `<details class="help"><summary>작성 도움</summary><div class="help-body">
+    <b>작성 공식</b><div class="formula">${esc(h.formula)}</div>
+    ${h.coach?.length ? `<b>스스로 던져 볼 질문</b><ul>${h.coach.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}</div></details>`;
+}
+function fieldHtml(f){
+  const head = `<div class="f-head"><${f.type==='radio'||f.type==='checks'||f.type==='area'&&f.k==='area'?'span class="lab"':'label for="'+f.k+'"'}>${esc(f.label)}${reqMark(f)}</${f.type==='radio'||f.type==='checks'||(f.type==='area'&&f.k==='area')?'span':'label'}>${f.skill?`<span class="skill">${f.skill}</span>`:''}</div>${f.hint?`<p class="hint">${f.hint}</p>`:''}`;
+  let body='';
+  if(f.k==='area'){ // 영역 선택
+    body = ['화법','문법'].map(g=>`<div class="grp-label">${g}</div><div class="choices c5">${AREAS.filter(a=>a.g===g).map(a=>`<label class="choice"><input type="radio" name="area" value="${a.id}" data-k="area"><span>${a.name}</span></label>`).join('')}</div>`).join('');
+  } else if(f.type==='text'){
+    body = `<input type="text" id="${f.k}" data-k="${f.k}" placeholder="${esc(f.ph||'')}">`;
+  } else if(f.type==='area'){
+    body = `<textarea id="${f.k}" data-k="${f.k}" rows="${f.rows||3}" placeholder="${esc(f.ph||'')}"></textarea>`
+         + (f.max?`<div class="count" data-count="${f.k}"></div>`:'')
+         + (f.drafter?`<button class="mini" data-act="draft" style="margin-top:6px">흐름 칸으로 초안 만들기</button>`:'');
+  } else if(f.type==='radio'){
+    body = `<div class="choices ${f.cols||'c3'}">${f.opts.map(o=>`<label class="choice"><input type="radio" name="${f.k}" value="${o[0]}" data-k="${f.k}"><span>${o[1]}${o[2]?`<small>${o[2]}</small>`:''}</span></label>`).join('')}</div>`;
+  } else if(f.type==='select'){
+    body = `<select id="${f.k}" data-k="${f.k}">${f.opts.map(o=>`<option value="${esc(o)}">${o||'— 고르세요 —'}</option>`).join('')}</select>`;
+  } else if(f.type==='checks'){
+    body = `<div class="checks">${f.items.map(i=>`<label class="chk"><input type="checkbox" data-k="${i[0]}"><span>${esc(i[1])}</span></label>`).join('')}</div>`;
+  }
+  return `<div class="field" data-field="${f.k}">${head}${body}${helpHtml(f.help)}</div>`;
+}
+function blockHtml(b){
+  switch(b.type){
+    case 'html': return b.html;
+    case 'pair': return `<div class="pair">${b.items.map(fieldHtml).join('')}</div>`;
+    case 'sub': return `<h3 class="sub-h">${b.text}${b.badge==='prior'?' '+reqMark({req:'deep'}):''}${b.badge==='shake'?` <span class="req" data-shake-req></span>`:''}${b.badge==='link'?` <span class="opt" data-link-req></span>`:''}</h3>`;
+    case 'concept': return `<div id="conceptBox"></div>`;
+    case 'topics': return `<div class="card" id="topicBox"></div>`;
+    case 'topicrem': return `<div class="topic-rem" id="topicRem"></div>`;
+    case 'rows': return `<div id="rowsBox"></div><button class="add" data-act="addrow">＋ 분석 추가</button>
+      <details class="help"><summary>분석 쓰는 법</summary><div class="help-body"><b>작성 공식</b><div class="formula">[원문 표현]은 [개념]에 해당한다 → 그래서 [효과·문제]가 생긴다 → 그 까닭은 [해석]</div><b>스스로 던져 볼 질문</b><ul><li>원문을 옮겨 적기만 하고 끝나지 않았나요?</li><li>독자·청중의 입장에서 이 표현은 어떻게 받아들여질까요?</li></ul></div></details>`;
+    case 'shake': return `<div id="shakeBox">${SHAKES.map(s=>`<div class="shake" data-shake="${s[0]}"><label><input type="checkbox" data-k="${s[0]}_on"><span><b>${s[1]}</b><small>${s[2]}</small></span></label><textarea data-k="${s[0]}" rows="4" placeholder="내 자료 가운데 무엇이, 어떻게 흔들렸고, 그래서 내 해석은 어떻게 달라졌는지 써요."></textarea></div>`).join('')}</div>`;
+    case 'flow': return `<div class="field"><div class="f-head"><span class="lab">탐구 흐름<span class="req">필수</span></span><span class="skill">구조화</span></div><p class="hint">각 칸을 한두 문장으로 짧게 써요. "잇기"는 심화 탐구만 필수예요.</p><div class="flow">${FLOW.map(x=>`<div class="fl"><label for="${x[0]}">${x[1]}</label><textarea id="${x[0]}" data-k="${x[0]}" rows="4"></textarea></div>`).join('')}</div></div>`;
+    case 'links': return `<div id="linkBox">${LINKS.map(s=>`<div class="shake" data-shake="${s[0]}"><label><input type="checkbox" data-k="${s[0]}_on"><span><b>${s[1]}</b><small>${s[2]}</small></span></label><textarea data-k="${s[0]}" rows="4" placeholder="${esc(s[3])}"></textarea></div>`).join('')}</div>`;
+    case 'finds': return FINDS.map(f=>`<div class="field"><div class="f-head"><span class="lab">발견 ${f.n}${f.n===1?'<span class="req">필수</span>':'<span class="opt">선택</span>'}</span>${f.n===1?'<span class="skill">해석과 논증</span>':''}</div>
+      <div class="fgrid"><div><label for="find${f.n}_w">발견한 것 (한 문장)</label><input type="text" id="find${f.n}_w" data-k="find${f.n}_w" placeholder="${esc(f.w)}"></div>
+      <div><label for="find${f.n}_e">근거 — 어떤 분석에서, 몇 개 중 몇 개</label><input type="text" id="find${f.n}_e" data-k="find${f.n}_e" placeholder="${esc(f.e)}"></div>
+      <div><label for="find${f.n}_m">해석 — 왜 그런가, 무엇을 뜻하나</label><textarea id="find${f.n}_m" data-k="find${f.n}_m" rows="3" placeholder="${esc(f.m)}"></textarea></div></div></div>`).join('');
+    case 'images': return `<div class="field"><div class="f-head"><span class="lab">결과물 이미지·PDF 넣기<span class="opt">선택</span></span></div>
+      <p class="hint">카드 뉴스·인포그래픽·사진처럼 <b>한눈에 보는 결과물</b>을 <b>jpg·png 이미지나 PDF</b>로 넣으면 기록지 PDF에 함께 출력돼요.</p>
+      <ul class="hint" style="margin:-4px 0 10px;padding-left:18px">
+        <li>모두 합쳐 <b>10장</b>까지 넣을 수 있어요. 이미지 파일은 1개가 1장, PDF는 1쪽이 1장이에요.</li>
+        <li>글이 많은 문서(A4 제안서 등)는 이미지로 넣으면 글씨가 작아 읽기 어려워요. <b>결과물 칸에 직접 쓰거나 리로스쿨에 따로 첨부</b>하세요.</li></ul>
+      <button class="mini" data-act="addimg">＋ 이미지·PDF 넣기</button><input type="file" id="imgIn" accept="image/*,application/pdf" multiple hidden>
+      <div class="imggrid" id="imgGrid"></div><div class="imgmsg" id="imgMsg"></div></div>`;
+    case 'auto': return `<h3 class="sub-h">빠진 곳 확인</h3><div class="auto" id="autoBox"></div><p class="hint" style="margin:10px 0 0" id="autoPct"></p>`;
+    default: return fieldHtml(b);
+  }
+}
+function buildPage(){
+  const main = document.getElementById('main');
+  main.innerHTML = STEPS.map((st,i)=>`
+   <section class="step" data-step="${st.id}">
+     <div class="step-head"><div class="kicker">${st.kicker}</div><h2>${st.title}</h2><p>${st.desc}</p>
+</div>
+     ${st.blocks.map(blockHtml).join('')}
+     <div class="stepnav">${i>0?`<button data-go="${STEPS[i-1].id}">← 이전</button>`:''}${i<STEPS.length-1?`<button class="next" data-go="${STEPS[i+1].id}">다음: ${STEPS[i+1].nav} →</button>`:''}</div>
+   </section>`).join('');
+  document.getElementById('nav').innerHTML = `<p class="nav-title">탐구 단계</p>` +
+    STEPS.map((st,i)=>`<button data-go="${st.id}" data-nav="${st.id}"><span class="dot">${i}</span>${st.nav}</button>`).join('') +
+    `<p class="pct">전체 작성률 <b id="pctNum">0%</b></p>`;
+}
+
+/* 영역·계열에 따라 바뀌는 부분 */
+let showAllTopics = false;
+function renderArea(){
+  const a = AREA(v('area')), t = v('track');
+  const cb = document.getElementById('conceptBox');
+  cb.innerHTML = a ? `<div class="concept"><div class="tag">${a.g} · 수업에서 배운 핵심 개념</div><h3>${a.name}</h3><dl>${a.concepts.map(c=>`<dt>${c[0]}</dt><dd>${c[1]}</dd>`).join('')}</dl></div>`
+                   : `<div class="empty">시작하기에서 <b>탐구할 영역</b>을 고르면 핵심 개념이 여기에 나타나요.</div>`;
+  const tb = document.getElementById('topicBox');
+  if(!a){ tb.innerHTML = `<b>주제 예시</b><p class="hint">시작하기에서 영역을 고르면 주제 예시가 나타나요.</p>`; }
+  else{
+    const mine = t ? a.topics.filter(x=>x.tr.includes(t)) : [];
+    const list = (showAllTopics || !t || !mine.length) ? a.topics : mine;
+    tb.innerHTML = `<b>주제 예시 — ${a.name}</b> <p class="hint" style="margin:4px 0 0">주제 예시는 <b>참고용</b>일 뿐이에요. 예시를 내 관심에 맞게 바꿔도 되고, <mark>예시에 없는 주제를 스스로 찾아도 좋아요.</mark> 그런 주제가 오히려 더 좋은 탐구가 돼요.</p>
+      <div class="topics">${list.map(x=>`<div class="topic"><span class="tt">${esc(x.t)}<span class="chips">${x.tr.map(k=>`<i>${TRACKS[k]}</i>`).join('')}</span></span>
+        <div class="meta"><b>자료</b> ${esc(x.d)}</div><div class="meta"><b>수업 개념</b> ${esc(x.c)}</div>
+        <div class="tq"><b>이런 질문으로 바꿀 수 있어요</b> ${esc(x.q)}</div></div>`).join('')}</div>
+      ${t && mine.length && mine.length<a.topics.length ? `<button class="linkbtn" data-act="alltopics">${showAllTopics?'내 계열 예시만 보기':'다른 계열 예시도 보기'}</button>`:''}`;
+  }
+  renderTopicRem();
+}
+function renderTopicRem(){
+  const el=document.getElementById('topicRem'); if(!el) return;
+  el.innerHTML = filled('c_topic') ? `<small>STEP 0에서 정한 나의 탐구 주제</small><p>${esc(v('c_topic'))}</p>`
+    : `<small>나의 탐구 주제</small><p style="font-weight:500;color:var(--sub)">STEP 0에서 탐구 주제를 먼저 정해 주세요.</p>`;
+}
+function renderMode(){
+  const m = v('mode')==='deep' ? 'deep':'basic';
+  document.querySelectorAll('.mode-dep').forEach(el=>{
+    const t = el.dataset[m]; el.textContent = t; el.style.display = t ? '' : 'none';
+  });
+  document.querySelectorAll('[data-shake-req]').forEach(el=> el.textContent = `${mode().shake}개 이상 필수`);
+  document.querySelectorAll('[data-link-req]').forEach(el=>{ el.textContent = mode().link ? `심화 ${mode().link}개 이상 필수` : '선택'; el.className = mode().link ? 'req' : 'opt'; });
+  while(S.rows.length < mode().rows) S.rows.push({});
+  renderRows();
+}
+function rowDone(r){ return ['src','quote','concept','analysis'].every(k=>String(r[k]||'').trim()); }
+function renderRows(){
+  const box = document.getElementById('rowsBox'); const min = mode().rows;
+  box.innerHTML = `<p class="hint">분석을 <b>${min}개 이상</b> 써요. 한 자료에서 여러 문장을 분석해도 돼요. "남은 의문"은 선택이에요.</p>` + S.rows.map((r,i)=>`
+   <div class="rowcard" data-row="${i}">
+     <div class="rh"><b>분석 ${i+1}</b><span class="st ${rowDone(r)?'ok':''}">${rowDone(r)?'✔ 작성 완료':'작성 중'}</span>${S.rows.length>min?`<button class="del" data-act="delrow" data-i="${i}">이 분석 삭제</button>`:''}</div>
+     <div class="rowgrid">
+       <div><label>자료 번호</label><textarea rows="1" data-rk="src" data-ri="${i}" placeholder="예: ① (2-1 자료 목록의 번호)">${esc(r.src)}</textarea></div>
+       <div><label>적용한 수업 개념</label><textarea rows="1" data-rk="concept" data-ri="${i}" placeholder="예: 피동 표현">${esc(r.concept)}</textarea></div>
+       <div class="full"><label>분석할 부분 (원문)</label><textarea rows="2" data-rk="quote" data-ri="${i}" placeholder="분석할 문장이나 발화를 옮겨 적어요.">${esc(r.quote)}</textarea></div>
+       <div class="full"><label>분석 — 무엇이 보이고, 왜 그런가</label><textarea rows="3" data-rk="analysis" data-ri="${i}" placeholder="[원문 표현]은 [개념]에 해당한다 → 그래서 [효과·문제]가 생긴다 → 그 까닭은 …">${esc(r.analysis)}</textarea></div>
+       <div class="full"><label>남은 의문 <span class="opt">선택</span></label><textarea rows="1" data-rk="doubt" data-ri="${i}" placeholder="분석하다 생긴 의문">${esc(r.doubt)}</textarea></div>
+     </div></div>`).join('');
+}
+function renderShake(){
+  SHAKES.concat(LINKS).forEach(s=>{ const el=document.querySelector(`[data-shake="${s[0]}"]`); if(el) el.classList.toggle('on', !!S.f[s[0]+'_on']); });
+}
+function renderCount(){
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const n = String(v(el.dataset.count)).length; el.textContent = `${n}자 / 권장 150~250자`; el.classList.toggle('over', n>250);
+  });
+}
+function applyState(){ /* 상태를 화면에 반영 */
+  document.querySelectorAll('[data-k]').forEach(el=>{
+    const k = el.dataset.k;
+    if(el.type==='radio') el.checked = v(k)===el.value;
+    else if(el.type==='checkbox') el.checked = !!S.f[k];
+    else el.value = v(k);
+  });
+  renderArea(); renderMode(); renderShake(); renderCount(); renderImgs(); updateWho(); updateProgress();
+}
+function updateWho(){
+  const n = v('sname').trim(), id = v('sid').trim(), a = AREA(v('area'));
+  document.getElementById('who').textContent = n ? `${id} ${n}${a?' · '+a.name:''}` : '이름을 입력하세요';
+}
+
+/* =========================================================
+   5. 작성률 · 단계 완료
+   ========================================================= */
+function unitsOf(st){
+  const u=[]; // [label, ok, stepId]
+  const push=(l,ok)=>u.push([l,ok,st.id]);
+  const walk = f=>{
+    if(f.type==='pair') return f.items.forEach(walk);
+    if(f.type==='rows'){ const min=mode().rows; const done=S.rows.filter(rowDone).length;
+      for(let i=0;i<min;i++) push(`분석표 분석 ${i+1}`, done>i); return; }
+    if(f.type==='shake'){ const min=mode().shake; const n=SHAKES.filter(s=>S.f[s[0]+'_on'] && filled(s[0])).length;
+      for(let i=0;i<min;i++) push(`흔들어 보기 ${i+1}`, n>i); return; }
+    if(f.type==='flow'){ FLOW.forEach(x=>{ if(x[0]==='flow6' && v('mode')!=='deep') return; push(`탐구 흐름 · ${x[1]}`, filled(x[0])); }); return; }
+    if(f.type==='links'){ const min=mode().link; const n=LINKS.filter(s=>S.f[s[0]+'_on'] && filled(s[0])).length;
+      for(let i=0;i<min;i++) push(`다른 배움과 잇기 ${i+1}`, n>i); return; }
+    if(f.type==='finds'){ [['w','발견한 것'],['e','근거'],['m','해석']].forEach(x=>push(`발견 1 · ${x[1]}`, filled('find1_'+x[0]))); return; }
+    if(!f.k || !f.req) return;
+    if(f.req==='deep' && v('mode')!=='deep') return;
+    if(f.type==='checks'){ if(f.req==='all') f.items.forEach(i=>push(i[1], !!S.f[i[0]])); return; }
+    push(f.label, filled(f.k));
+  };
+  st.blocks.forEach(walk);
+  return u;
+}
+function updateProgress(){
+  let all=[];
+  STEPS.forEach(st=>{
+    const u=unitsOf(st); all=all.concat(u);
+    const btn=document.querySelector(`[data-nav="${st.id}"]`);
+    if(btn) btn.classList.toggle('done', u.length>0 && u.every(x=>x[1]));
+  });
+  const pct = all.length ? Math.round(all.filter(x=>x[1]).length/all.length*100) : 0;
+  document.getElementById('bar').style.width = pct+'%';
+  document.getElementById('pctNum').textContent = pct+'%';
+  const ab=document.getElementById('autoBox');
+  if(ab){
+    const miss = all.filter(x=>!x[1]);
+    const stepName = id => STEPS.find(s=>s.id===id).nav;
+    ab.innerHTML = miss.length===0 ? `<div class="ok">필수 칸을 모두 채웠어요. PDF로 저장해 제출하세요!</div>`
+      : miss.slice(0,12).map(x=>`<div class="no">${stepName(x[2])} — ${esc(x[0])}<button class="mini" data-go="${x[2]}">가서 쓰기</button></div>`).join('')
+        + (miss.length>12?`<div class="no">…그 밖에 ${miss.length-12}곳</div>`:'');
+    document.getElementById('autoPct').innerHTML = `전체 작성률 <b>${pct}%</b>`;
+  }
+}
+
+/* =========================================================
+   6. 이동 · 이벤트
+   ========================================================= */
+function go(id){
+  S.step=id; save();
+  document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on', s.dataset.step===id));
+  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('on', b.dataset.nav===id));
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.addEventListener('input', e=>{
+  const el=e.target;
+  if(el.dataset.rk){ const i=+el.dataset.ri; S.rows[i][el.dataset.rk]=el.value;
+    const st=el.closest('.rowcard').querySelector('.st'); const ok=rowDone(S.rows[i]); st.textContent=ok?'✔ 작성 완료':'작성 중'; st.classList.toggle('ok',ok);
+    save(); updateProgress(); return; }
+  if(!el.dataset.k) return;
+  const k=el.dataset.k;
+  if(el.type==='radio'){ if(el.checked) S.f[k]=el.value; }
+  else if(el.type==='checkbox') S.f[k]=el.checked;
+  else S.f[k]=el.value;
+  if(k==='area'||k==='track') renderArea();
+  if(k==='mode') renderMode();
+  if(k.endsWith('_on')) renderShake();
+  if(k==='sname'||k==='sid'||k==='area') updateWho();
+  if(k==='c_topic') renderTopicRem();
+  renderCount(); save(); updateProgress();
+});
+document.addEventListener('change', e=>{ if(e.target.type==='radio'||e.target.type==='checkbox'||e.target.tagName==='SELECT') e.target.dispatchEvent(new Event('input',{bubbles:true})); });
+document.addEventListener('click', e=>{
+  const g=e.target.closest('[data-go]'); if(g){ go(g.dataset.go); return; }
+  const b=e.target.closest('[data-act]'); if(!b) return;
+  const act=b.dataset.act;
+  if(act==='addrow'){ if(S.rows.length>=12){alert('분석은 12개까지 추가할 수 있어요.');return;} S.rows.push({}); renderRows(); save(); updateProgress(); }
+  if(act==='delrow'){ S.rows.splice(+b.dataset.i,1); renderRows(); save(); updateProgress(); }
+  if(act==='alltopics'){ showAllTopics=!showAllTopics; renderArea(); }
+  if(act==='draft'){
+    const parts=FLOW.map(x=>String(v(x[0])).trim()).filter(Boolean);
+    if(!parts.length){ alert('먼저 위쪽 탐구 흐름 칸을 채워 주세요.'); return; }
+    if(filled('summary') && !confirm('지금 쓴 요약을 흐름 칸으로 만든 초안으로 바꿀까요?')) return;
+    S.f.summary=parts.join(' '); document.getElementById('summary').value=S.f.summary; renderCount(); save(); updateProgress(); }
+  if(act==='addimg'){ if((S.imgs||[]).length>=MAXIMG){ imgMsg(`이미지는 ${MAXIMG}장까지 넣을 수 있어요. 지우고 다시 넣어 주세요.`,true); return; } document.getElementById('imgIn').click(); }
+  if(act==='delimg'){ S.imgs.splice(+b.dataset.i,1); renderImgs(); save(); }
+  if(act==='pdf') doPrint();
+  if(act==='save') saveFile();
+  if(act==='load') document.getElementById('fileIn').click();
+  if(act==='reset'){ if(confirm('정말 모든 내용을 지울까요? 지운 내용은 되돌릴 수 없어요.\n(지우기 전에 파일로 저장해 두면 안전해요.)')){ S={f:{},rows:[],step:'start',imgs:[]}; localStorage.removeItem(KEY); applyState(); go('start'); } }
+});
+document.getElementById('btnSaveTop').onclick=saveFile;
+document.getElementById('btnPdfTop').onclick=doPrint;
+
+/* 결과물 이미지 */
+const MAXIMG=10, MAXSIDE=1080;
+function imgMsg(t,err){ const el=document.getElementById('imgMsg'); if(el){ el.textContent=t||''; el.classList.toggle('err',!!err);} }
+function renderImgs(){
+  const g=document.getElementById('imgGrid'); if(!g) return; S.imgs=S.imgs||[];
+  g.innerHTML=S.imgs.map((d,i)=>`<div class="imgitem"><span>${i+1}</span><img src="${d}" alt="결과물 이미지 ${i+1}"><button data-act="delimg" data-i="${i}">삭제</button></div>`).join('');
+}
+function trySaveNow(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); return true; }catch(e){ return false; } }
+function canvasFrom(w,h){ const c=document.createElement('canvas'); const r=Math.min(1,MAXSIDE/Math.max(w,h)); c.width=Math.round(w*r); c.height=Math.round(h*r); const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); return [c,x,r]; }
+function imageToData(file){
+  return new Promise((res,rej)=>{ const url=URL.createObjectURL(file); const im=new Image();
+    im.onload=()=>{ const [c,x]=canvasFrom(im.naturalWidth,im.naturalHeight); x.drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg',0.85)); };
+    im.onerror=()=>{ URL.revokeObjectURL(url); rej(); }; im.src=url; });
+}
+let pdfjsP=null;
+function loadPdfJs(){
+  if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if(pdfjsP) return pdfjsP;
+  pdfjsP=new Promise((res,rej)=>{ const sc=document.createElement('script');
+    sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    sc.onload=()=>{ if(!window.pdfjsLib) return rej(); window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; res(window.pdfjsLib); };
+    sc.onerror=()=>{ pdfjsP=null; rej(); }; document.head.appendChild(sc); });
+  return pdfjsP;
+}
+async function pdfToData(file, room){
+  const lib=await loadPdfJs();
+  const doc=await lib.getDocument({data:await file.arrayBuffer()}).promise;
+  const out=[]; const n=Math.min(doc.numPages, room);
+  for(let i=1;i<=n;i++){ const pg=await doc.getPage(i); const vp1=pg.getViewport({scale:1});
+    const sc=Math.min(2.5, MAXSIDE/Math.max(vp1.width,vp1.height)); const vp=pg.getViewport({scale:sc});
+    const c=document.createElement('canvas'); c.width=Math.round(vp.width); c.height=Math.round(vp.height);
+    const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height);
+    await pg.render({canvasContext:x, viewport:vp}).promise; out.push(c.toDataURL('image/jpeg',0.85)); }
+  return {imgs:out, total:doc.numPages};
+}
+document.getElementById('main').addEventListener('change', async e=>{
+  if(e.target.id!=='imgIn') return;
+  const files=[...e.target.files]; e.target.value=''; S.imgs=S.imgs||[];
+  let notes=[];
+  for(const f of files){
+    const room=MAXIMG-S.imgs.length; if(room<=0){ notes.push(`${MAXIMG}장이 넘어 나머지는 넣지 않았어요.`); break; }
+    const isPdf=f.type==='application/pdf' || /\.pdf$/i.test(f.name);
+    try{
+      if(isPdf){ imgMsg('PDF를 이미지로 바꾸는 중이에요…');
+        const r=await pdfToData(f, room); S.imgs.push(...r.imgs);
+        if(r.total>r.imgs.length) notes.push(`${f.name} — 전체 ${r.total}쪽 가운데 앞 ${r.imgs.length}쪽만 넣었어요.`);
+      } else if(f.type.startsWith('image/')){ S.imgs.push(await imageToData(f)); }
+      else { notes.push(`${f.name} — 넣을 수 없는 형식이에요. jpg·png 이미지나 PDF만 돼요.`); continue; }
+      if(!trySaveNow()){ S.imgs.pop(); notes.push('저장 공간이 부족해 마지막 이미지를 넣지 못했어요. 이미지 수를 줄여 주세요.'); break; }
+    }catch(err){
+      notes.push(isPdf ? `${f.name} — 이미지로 바꾸지 못했어요. PDF를 이미지(jpg·png)로 저장해 다시 넣거나, 리로스쿨에 따로 첨부하고 아래에 표시해 주세요.` : `${f.name} — 파일을 읽지 못했어요.`);
+    }
+  }
+  renderImgs(); save(); imgMsg(notes.join(' '), notes.length>0);
+});
+
+function saveFile(){
+  const name = `${v('sid')||'학번'}_${v('sname')||'이름'}_탐구기록.json`;
+  const blob = new Blob([JSON.stringify({app:'malja-tamgu',ver:1,saved:new Date().toISOString(),...S},null,1)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500);
+}
+document.getElementById('fileIn').addEventListener('change', e=>{
+  const file=e.target.files[0]; if(!file) return;
+  const rd=new FileReader();
+  rd.onload=()=>{ try{ const o=JSON.parse(rd.result);
+      if(o.app!=='malja-tamgu' || !o.f) throw 0;
+      if(!confirm('불러온 파일로 지금 내용을 바꿀까요?')) return;
+      S={f:o.f, rows:Array.isArray(o.rows)?o.rows:[], step:o.step||'start', imgs:Array.isArray(o.imgs)?o.imgs.slice(0,10):[]}; applyState(); save(); go(S.step);
+      alert('불러왔어요. 이어서 쓰세요!');
+    }catch(err){ alert('이 기록지에서 저장한 파일이 아니에요.'); } e.target.value=''; };
+  rd.readAsText(file);
+});
+
+/* =========================================================
+   7. PDF(인쇄) 화면
+   ========================================================= */
+function pv(label, val){ const t=String(val??'').trim(); return `<div class="pv-f"><div class="l">${esc(label)}</div><div class="v ${t?'':'blank'}">${t?esc(t):'(비어 있음)'}</div></div>`; }
+function buildPrint(){
+  const a=AREA(v('area')), m=mode();
+  let h=`<div class="pv-head"><h1>말이 자라는 탐구 기록 — 화법과 언어 심화 탐구</h1>
+    <div>학번 ${esc(v('sid'))} · 이름 ${esc(v('sname'))} · 계열 ${TRACKS[v('track')]||'-'} · 영역 ${a?a.g+' › '+a.name:'-'} · ${m.name}</div></div>`;
+  const sec=(t,inner)=>`<div class="pv-sec"><h2>${t}</h2>${inner}</div>`;
+  h+=sec('STEP 0 · 수업에서 출발하기', pv('탐구의 출발점이 될 수업 개념',v('c_concept'))+pv('기억에 남는 수업 장면',v('c_scene'))+pv('그때 생긴 궁금증이나 흥미',v('c_wonder'))+pv('희망 진로·관심 분야',v('c_career'))+pv('진로·관심 분야와 만나는 지점',v('c_link'))+pv('나의 탐구 주제',v('c_topic')));
+  const ideas=['q_idea1','q_idea2','q_idea3'].map(k=>String(v(k)).trim()).filter(Boolean).map((x,i)=>`${i+1}. ${x}`).join('\n');
+  h+=sec('STEP 1 · 탐구 질문 세우기', pv('떠오른 질문',ideas)+pv('최종 탐구 질문',v('q_final'))+pv('이 질문을 고른 까닭',v('q_reason')));
+  const rows=S.rows.filter(r=>ROWF.some(f=>String(r[f[0]]||'').trim()));
+  h+=sec('STEP 2 · 언어 자료 분석하기', pv('분석할 언어 자료 (자료명과 출처)',v('plan_data'))+pv('분석에 쓸 수업 개념',v('plan_criteria'))+
+     `<div class="pv-f"><div class="l">분석표</div></div><table class="pv-t"><tr><th style="width:6%">분석</th><th style="width:8%">자료</th><th style="width:26%">원문</th><th style="width:14%">수업 개념</th><th>분석 내용</th></tr>`+
+     (rows.length?rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.src)}</td><td>${esc(r.quote)}</td><td>${esc(r.concept)}</td><td>${esc(r.analysis)}${String(r.doubt||'').trim()?`\n[남은 의문] ${esc(r.doubt)}`:''}</td></tr>`).join(''):`<tr><td colspan="5">(비어 있음)</td></tr>`)+`</table>`+
+     ((v('mode')==='deep'||filled('prior_src')||filled('prior_cmp'))?pv('선행 자료',v('prior_src'))+pv('내 분석과 같은 점 · 다른 점',v('prior_cmp')):''));
+  h+=sec('자기 점검', pv('점검하며 고친 점',v('chk_fix')));
+  const shakes=SHAKES.filter(s=>S.f[s[0]+'_on']).map(s=>pv('흔들어 보기 — '+s[1],v(s[0]))).join('') || pv('흔들어 보기','');
+  const links=LINKS.filter(s=>S.f[s[0]+'_on']).map(s=>pv('다른 배움과 잇기 — '+s[1],v(s[0]))).join('') || (v('mode')==='deep'?pv('다른 배움과 잇기',''):'');
+  const finds=[1,2,3].filter(n=>n===1||['w','e','m'].some(x=>filled(`find${n}_${x}`))).map(n=>pv('발견 '+n,
+     `발견한 것: ${String(v(`find${n}_w`)).trim()||'-'}\n근거: ${String(v(`find${n}_e`)).trim()||'-'}\n해석: ${String(v(`find${n}_m`)).trim()||'-'}`)).join('');
+  const imgs=(S.imgs||[]).length?`<div class="pv-f pv-imgblock"><div class="l">결과물 이미지</div><div class="pv-imgs ${S.imgs.length>4?'c3':''}">${S.imgs.map(d=>`<img src="${d}" alt="">`).join('')}</div></div>`:'';
+  const sep=S.f.apply_sep?pv('리로스쿨에 따로 첨부한 결과물', v('apply_file')||'(파일 이름을 적지 않음)'):'';
+  h+=sec('STEP 3 · 발견하고, 흔들어 보고, 넓히기', finds+shakes+links+pv('탐구의 한계와 보완 방법',v('limit'))+pv('진로·관심 분야에 적용한 결과물'+(v('apply_type')?' ('+v('apply_type')+')':''),v('apply_body'))+imgs+sep);
+  h+=sec('종합 정리', pv('탐구 흐름', FLOW.map(x=>`${x[1]}: ${String(v(x[0])).trim()||'-'}`).join('\n'))+pv('탐구 전과 후, 달라진 생각',v('change'))+pv('다음에 이어서 탐구하고 싶은 질문',v('next')));
+  // 선생님 확인용 요약
+  const shakeNames=SHAKES.filter(s=>S.f[s[0]+'_on']&&filled(s[0])).map(s=>s[1]).join(', ')||'-';
+  const linkNames=LINKS.filter(s=>S.f[s[0]+'_on']&&filled(s[0])).map(s=>s[1]).join(', ')||'-';
+  const tr=(k,val)=>`<tr><th>${k}</th><td>${esc(String(val??'').trim()||'-')}</td></tr>`;
+  h+=`<div class="pv-sum"><h2>탐구 요약 (선생님 확인용)</h2><table class="pv-t">
+    ${tr('학번 · 이름',`${v('sid')} ${v('sname')}`)}${tr('계열 · 영역 · 방식',`${TRACKS[v('track')]||'-'} · ${a?a.name:'-'} · ${m.name}`)}
+    ${tr('진로·관심 분야',v('c_career'))}${tr('탐구 주제',v('c_topic'))}${tr('출발 수업 개념',v('c_concept'))}${tr('최종 탐구 질문',v('q_final'))}
+    ${tr('분석 수',S.rows.filter(rowDone).length+'개')}${tr('분석에 쓸 수업 개념',v('plan_criteria'))}${tr('핵심 발견',v('find1_w'))}
+    ${tr('흔들어 보기',shakeNames)}${tr('다른 배움과 잇기',linkNames)}${tr('적용 결과물',(v('apply_type')||'-')+((S.imgs||[]).length?` (이미지 ${S.imgs.length}장)`:'')+(S.f.apply_sep?' · 별도 첨부 있음':''))}${tr('탐구 한 줄 요약',v('summary'))}</table>
+    <div class="pv-foot">말이 자라는 탐구 기록 · 만든 이 진화연 (서울 계성고 국어 교사)</div></div>`;
+  document.getElementById('printView').innerHTML=h;
+}
+function doPrint(){
+  if(!filled('sid')||!filled('sname')){ alert('시작하기에서 학번과 이름을 먼저 입력하세요.'); go('start'); return; }
+  buildPrint(); setTimeout(()=>window.print(), (S.imgs||[]).length?400:50);
+}
+window.addEventListener('beforeprint', buildPrint);
+
+/* =========================================================
+   8. 완성 예시
+   ========================================================= */
+const EX = [
+{title:'약 복용 안내문은 왜 읽기 어려울까', meta:'문법 › 문장 · 이과·자연 · 심화 탐구 (예시 학생 글)', secs:[
+ ['STEP 0 · 수업에서 출발하기',[
+  ['출발 개념','피동 표현 — 주어가 다른 대상의 행동을 입게 됨을 나타내는 표현. 피동문으로 바꾸면 행동한 사람이 문장에서 빠지기도 한다.<br>문장의 짜임 — 안은문장은 문장 속에 다른 문장(절)이 성분으로 들어간 문장이다.','개념 이름만 적지 않고 내 말로 풀었어요. 이 칸에서 개념을 정확히 이해했는지가 드러나요.'],
+  ['수업 장면 · 궁금증','능동문을 피동문으로 바꾸어 보며 행동한 사람이 문장에서 빠질 수 있다는 것을 확인했다. 그 뒤 감기약 설명서를 읽다가 누가 무엇을 하라는 것인지 한 번에 이해되지 않아, 그 까닭이 문법과 관련 있을지 궁금해졌다.',''],
+  ['진로와 만나는 지점','희망 진로: 약사. 약사는 복약 지도로 약 먹는 방법을 설명한다. 안내문 문장이 어렵다면 그 원인을 문법으로 찾아 고칠 수 있을 것이다.','진로 지식(약의 성분)이 아니라 진로 분야의 <b>글</b>을 탐구 대상으로 잡았어요. 화법과 언어 탐구로 남는 비결이에요.'],
+  ['나의 탐구 주제','약 복용 안내문의 문장은 왜 읽기 어려운가','개념(피동 표현, 문장의 짜임) · 궁금증 · 진로가 한 줄에 묶였어요.']]],
+ ['STEP 1 · 탐구 질문',[
+  ['떠오른 질문','① 약 안내문에 피동 표현이 많은가? → ② 왜 안내문은 피동 표현을 쓰는가? → ③ 피동 표현은 독자의 이해에 어떤 영향을 주는가?',''],
+  ['최종 탐구 질문','일반의약품 안내문의 "용법·용량"과 "주의 사항" 문장에서 안은문장과 피동 표현은 독자의 이해에 어떤 영향을 주며, 어떻게 고쳐 쓸 수 있는가?','확인형 질문(①)에서 출발해 "영향"과 "고쳐 쓰기"를 묻는 질문으로 키웠어요.']]],
+ ['STEP 2 · 언어 자료 분석',[
+  ['분석할 언어 자료 (자료명과 출처)','① A 감기약 첨부 문서 — 제조사 누리집 ② B 해열제 첨부 문서 — 제품 설명서 ③ C 소화제 첨부 문서 — 제조사 누리집 ④ D 비염약 첨부 문서 — 제품 설명서 ⑤ E 어린이 시럽 첨부 문서 — 제품 설명서',''],
+  ['분석에 쓸 수업 개념','피동 표현 → 문장에 행동하는 사람(약을 먹는 사람)이 드러나는지 본다<br>문장의 짜임 → 안은문장·이어진문장이 얼마나 길게 이어지는지 본다<br>종결 표현 → 지시가 어떤 말투로 끝나는지 본다','수업 개념마다 <b>그 개념으로 무엇을 살펴볼지</b>를 짝지었어요. 분석이 흔들리지 않는 기준이 돼요.'],
+  ['분석표 (일부)',`<table class="ex-table"><tr><th>분석</th><th>원문</th><th>수업 개념</th><th>분석 내용</th></tr>
+   <tr><td>1 (자료 ①)</td><td>이 약은 식후 30분에 복용되어야 한다.</td><td>피동 표현</td><td>약을 먹는 사람(독자)이 사라지고 "약"이 주어가 되었다. 독자는 자기가 할 행동이라는 것을 한 번 더 생각해야 한다.</td></tr>
+   <tr><td>2 (자료 ②)</td><td>다음 사람은 이 약을 복용하기 전에 의사, 약사와 상의할 것.</td><td>문장의 짜임(명사절을 안은문장), 종결 표현</td><td>짧아서 이해는 쉬웠다. 하지만 "-ㄹ 것"으로 끝나 명령인지 안내인지 딱딱하게 느껴진다.</td></tr>
+   <tr><td>3 (자료 ④)</td><td>이 약을 복용한 후 졸음이 나타날 수 있으므로 운전 등 기계 조작을 하지 말 것.</td><td>문장의 짜임(이어진문장)</td><td>까닭과 행동이 한 문장에 담겨 길지만, 까닭이 앞에 와서 행동을 납득하기 쉽다.</td></tr></table><p style="margin-top:6px">… 분석 4~5 생략</p>`,'원문을 옮겨 적는 데서 멈추지 않고 "그래서 독자에게 무슨 일이 생기는지"까지 썼어요.'],
+  ['선행 자료와 견주기','공공언어 다듬기 안내 자료에서 불필요한 피동 표현을 줄이라는 권고를 찾았다. 내 분석도 같은 방향이었지만, 내 자료에서는 피동 표현보다 <b>주어가 아예 없는 문장</b>이 더 많았다는 점이 달랐다.','선행 자료를 요약만 하지 않고 내 결과와 <b>다른 점</b>을 찾았어요.']]],
+ ['STEP 3 · 발견 · 흔들어 보기 · 확장',[
+  ['발견 1','<b>발견한 것</b> 약 안내문에는 약을 먹는 사람이 드러나지 않는 문장이 많다.<br><b>근거</b> 분석 1, 4 / 30문장 중 18문장. 그중 피동 표현 때문인 것은 7문장뿐이다.<br><b>해석</b> 안내문이 "약"을 주어로 삼거나 주어를 생략해 설명하다 보니, 독자가 자기가 해야 할 행동으로 받아들이기 어렵다.','"흥미로웠다"가 아니라 "~이다"로 사실을 썼고, 근거를 숫자로 밝혔어요.'],
+  ['흔들어 보기 — 교과서 설명에서 벗어나는 사례','수업에서는 피동 표현이 행동 주체를 숨긴다고 배웠지만, 내 자료에서는 <b>능동문인데도</b> 주어가 없는 문장이 더 많았다. 국어는 주어를 자주 생략하므로, 안내문이 어려운 까닭은 피동 표현 하나가 아니라 "주어 생략"과 "딱딱한 종결 표현"이 함께 작용한 결과라고 해석을 고쳤다.','탐구가 가장 깊어진 순간이에요. 교과서 설명을 확인하는 데서 멈추지 않고, 들어맞지 않는 지점을 찾아 해석을 스스로 고쳤어요.'],
+  ['흔들어 보기 — 조건을 바꿔 보기','어린이용 시럽 안내문은 "보호자가 ~ 먹여 주세요"처럼 행동하는 사람이 드러나 있었다. 독자가 분명할수록 행동 주체도 드러나는 것은 아닐까?',''],
+  ['다른 배움과 잇기 — 다른 과목과 잇기','영어 시간에 배운 수동태와 견주어 보니, 영어 안내문은 "Take 1 tablet after meals."처럼 명령문으로 약을 먹는 사람을 바로 겨냥했다. 국어 안내문이 피동 표현과 주어 생략으로 행동 주체를 흐리는 것과 대조적이다.','다른 과목의 개념을 끌어와 내 발견을 더 또렷하게 만들었어요.'],
+  ['다른 배움과 잇기 — 앞으로 잇기','같은 기준으로 노인용 안내문과 어린이 보호자용 안내문을 비교해, 독자에 따라 문장 짜임이 어떻게 달라지는지 탐구하고 싶다.',''],
+  ['진로에 적용하기 (고쳐 쓰기안)','원문: 이 약은 식후 30분에 복용되어야 한다. → <b>식사하고 30분 뒤에 드세요.</b><br>원문: 이 약을 복용한 후 졸음이 나타날 수 있으므로 … 하지 말 것. → <b>이 약을 먹으면 졸릴 수 있어요. 약을 먹은 뒤에는 운전하지 마세요.</b><br>고쳐 쓰기 원칙: ① 행동하는 사람을 드러낸다 ② 한 문장에 행동 하나 ③ 지시는 "-세요"로 부드럽게','진로 분야 사람이 실제로 쓸 수 있는 결과물을 <b>국어 지식</b>으로 만들었어요.']]],
+ ['종합',[
+  ['탐구 한 줄 요약','약 복용 안내문이 읽기 어려운 까닭을 궁금해하며, 일반의약품 5종의 안내 문장 30개를 문장의 짜임·피동 표현·종결 표현 기준으로 분석함. 피동 표현보다 주어 생략이 이해를 더 방해한다는 점을 발견해 교과서 설명을 보완했고, 행동 주체를 드러내는 고쳐 쓰기 원칙을 제안함.','계기 → 방법 → 발견 → 확장이 한 문단에 다 들어 있어요.']]]
+]},
+{title:'신제품 발표는 청중을 어떻게 설득할까', meta:'화법 › 발표와 연설 · 문과·인문사회 · 기본 탐구 (예시 학생 글)', secs:[
+ ['STEP 0 · 수업에서 출발하기',[
+  ['출발 개념','설득 전략 — 이성적 설득(근거와 자료로 논리에 호소), 감성적 설득(청중의 감정에 호소), 인성적 설득(말하는 이의 신뢰성에 기댐)',''],
+  ['수업 장면 · 궁금증','연설문을 읽고 문장마다 어떤 설득 전략이 쓰였는지 표시해 보았다. 기업의 신제품 발표도 결국 청중을 설득하는 말하기인데, 연설과 같은 전략을 쓸지 궁금해졌다.','수업 활동(문장마다 전략 표시하기)을 그대로 <b>탐구 방법</b>으로 가져갔어요.'],
+  ['진로와 만나는 지점','희망 진로: 마케팅 기획자. 제품을 알리는 발표는 마케팅의 핵심이다. 발표의 설득 전략을 분석하면 청중을 고려한 말하기를 배울 수 있다.',''],
+  ['나의 탐구 주제','신제품 발표는 어떤 설득 전략으로 청중을 사로잡는가','']]],
+ ['STEP 1 · 탐구 질문',[
+  ['최종 탐구 질문','기업 신제품 발표에서 이성적·감성적·인성적 설득은 어떤 비율로 쓰이며, 그 비율은 제품의 성격에 따라 어떻게 달라지는가?','"비율"과 "제품의 성격"이라는 비교 기준이 있어서, 자료를 모으면 답할 수 있는 질문이 되었어요.']]],
+ ['STEP 2 · 언어 자료 분석',[
+  ['분석할 언어 자료 (자료명과 출처)','① 가 회사 스마트폰 신제품 발표 영상 — 공식 영상 채널 ② 나 회사 전기차 신제품 발표 영상 — 공식 영상 채널 ③ 다 회사 무선 이어폰 신제품 발표 영상 — 공식 영상 채널<br>(각 영상의 앞부분 10분을 받아 적어 문장 단위로 분석)',''],
+  ['분석에 쓸 수업 개념','설득 전략 → 문장마다 이성적·감성적·인성적 설득 가운데 무엇인지 본다<br>청중 분석 → 청중을 부르거나 청중의 일상에서 출발하는 표현이 있는지 본다',''],
+  ['분석표 (일부)',`<table class="ex-table"><tr><th>분석</th><th>원문</th><th>수업 개념</th><th>분석 내용</th></tr>
+   <tr><td>1 (자료 ①)</td><td>배터리는 이전 모델보다 20% 더 오래갑니다.</td><td>이성적 설득</td><td>수치로 성능을 보여 준다. 기술 제품에서 청중이 가장 궁금해할 정보를 앞세웠다.</td></tr>
+   <tr><td>2 (자료 ②)</td><td>저희는 10년 동안 이 문제 하나에 매달려 왔습니다.</td><td>인성적 설득</td><td>회사의 노력과 경험을 내세워 신뢰를 얻으려 한다. 이런 문장은 발표 처음과 끝에 몰려 있었다.</td></tr>
+   <tr><td>3 (자료 ③)</td><td>출근길 지하철, 세상의 소음이 꺼지는 순간을 떠올려 보세요.</td><td>감성적 설득, 청중 분석</td><td>청중이 제품을 쓰는 장면을 상상하게 한다. 청중의 일상에서 출발했다.</td></tr></table>`,'분석마다 어떤 수업 개념으로 보았는지 빠짐없이 적었어요.']]],
+ ['STEP 3 · 발견 · 흔들어 보기 · 확장',[
+  ['발견 1','<b>발견한 것</b> 제품의 성격에 따라 설득 전략의 비율이 달라진다.<br><b>근거</b> 성능이 핵심인 제품(자료 ①, ②)은 이성적 설득이, 생활 속 경험이 중요한 제품(자료 ③)은 감성적 설득이 가장 많았다.<br><b>해석</b> 발표자는 청중이 그 제품에서 가장 궁금해하는 것에 맞추어 설득 전략을 고른다.',''],
+  ['발견 2','<b>발견한 것</b> 인성적 설득은 발표의 처음과 끝에 몰려 있다.<br><b>근거</b> 세 발표 모두 인성적 설득 문장의 대부분이 처음 2분과 마지막 2분에 있었다.<br><b>해석</b> 처음에는 믿음을 쌓아 귀 기울이게 하고, 끝에서는 그 믿음을 구매로 이어지게 하려는 것이다.',''],
+  ['흔들어 보기 — 교과서 설명에서 벗어나는 사례','"여러분의 아침이 달라집니다"처럼 한 문장에 감성적 설득과 이성적 설득(성능 변화)이 겹치는 문장이 있었다. 이런 문장은 "청중에게 주로 일으키는 효과"를 기준으로 나누기로 하고, 분류 기준을 보완했다.','교과서의 세 갈래 분류가 실제 자료에 깔끔하게 들어맞지 않는 점을 발견하고, 기준을 스스로 다듬었어요.'],
+  ['진로에 적용하기','<b>신제품 발표 설계 체크리스트</b>: 청중 분석 → 제품 성격 판단 → 설득 전략 배분 → 처음과 끝에 신뢰 쌓기. 이를 적용해 가상의 "학교 급식 알림 앱" 발표 개요를 설계했다.','']]],
+ ['종합',[
+  ['탐구 한 줄 요약','신제품 발표가 연설과 같은 설득 전략을 쓰는지 궁금해하며, 발표 영상 3편의 문장을 이성적·감성적·인성적 설득으로 나누어 분석함. 제품의 성격에 따라 설득 전략의 비율이 달라짐을 발견했고, 한 문장에 여러 전략이 겹치는 사례를 들어 분류 기준을 보완함. 이를 바탕으로 발표 설계 체크리스트를 만듦.','']]]
+]}];
+function renderEx(i){
+  const e=EX[i];
+  document.getElementById('exBody').innerHTML = `<h3 class="ex-title">${e.title}</h3><div class="ex-meta">${e.meta}</div>` +
+    e.secs.map(s=>`<div class="ex-sec">${s[0]}</div>`+s[1].map(r=>`<div class="ex-row"><div class="ex-main"><span class="el">${r[0]}</span><p>${r[1]}</p></div><div class="ex-note">${r[2]}</div></div>`).join('')).join('');
+  document.querySelectorAll('.ex-tab').forEach(t=>t.classList.toggle('on', +t.dataset.ex===i));
+}
+document.getElementById('btnEx').onclick=()=>{ renderEx(0); document.getElementById('exModal').classList.add('on'); document.body.style.overflow='hidden'; };
+document.querySelectorAll('.ex-tab').forEach(t=>t.onclick=()=>{ renderEx(+t.dataset.ex); document.querySelector('.modal.on').scrollTop=0; });
+function closeEx(){ document.getElementById('exModal').classList.remove('on'); document.body.style.overflow=''; }
+document.getElementById('exClose').onclick=closeEx;
+document.getElementById('exModal').addEventListener('click', e=>{ if(e.target.id==='exModal') closeEx(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeEx(); });
+
+/* =========================================================
+   9. 시작
+   ========================================================= */
+function setTopH(){ document.documentElement.style.setProperty('--topH', document.getElementById('topbar').offsetHeight+'px'); }
+window.addEventListener('resize', setTopH);
+buildPage(); applyState(); setTopH(); go(STEPS.some(s=>s.id===S.step)?S.step:'start');
+</script>
+</body>
+</html>
