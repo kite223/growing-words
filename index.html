@@ -185,6 +185,7 @@ mark{background:linear-gradient(transparent 40%,#ffe27a 40%);color:inherit;paddi
 .imgitem span{position:absolute;left:5px;top:5px;background:var(--green);color:#fff;border-radius:6px;font-size:.72rem;padding:1px 7px}
 .imgmsg{font-size:.85rem;margin-top:8px;color:var(--sub)}
 .cchips{display:flex;flex-wrap:wrap;gap:6px}
+body.g-hw [data-g="gr"],body.g-gr [data-g="hw"]{display:none}
 .lhead,.lrow{display:grid;grid-template-columns:34px 1fr 1.3fr 30px;gap:8px;align-items:center}
 .lhead{font-size:.8rem;font-weight:700;color:var(--sub);margin:4px 0 4px}
 .lrow{margin-bottom:8px}
@@ -347,7 +348,7 @@ const AREAS = [
             ['준언어·비언어 표현','억양·속도·크기 / 표정·몸짓·시선'],
             ['매체 자료 활용','그래프·사진·영상 등으로 내용을 효과적으로 전달한다.']],
   topics:[
-   {t:'생성형 AI가 쓴 연설문과 사람이 쓴 연설문의 설득 전략 비교', tr:['sci','hum'], d:'같은 상황(졸업식, 기념식 등)의 실제 연설문과 AI로 만든 연설문', c:'이성적·감성적·인성적 설득', q:'같은 상황의 연설문에서 AI와 사람은 세 가지 설득 전략을 어떻게 다르게 배분하며, 그 차이는 청중에게 어떤 효과를 주는가?'},
+   {t:'생성형 AI가 쓴 연설문과 사람이 쓴 연설문의 설득 전략 비교', tr:['sci','hum'], d:'같은 상황(졸업식, 기념식 등)의 실제 연설문과 AI로 만든 연설문', c:'이성적·감성적·인성적 설득', q:'같은 상황의 연설문에서 AI와 사람은 세 가지 설득 전략을 어떻게 다르게 활용하며, 그 차이는 청중에게 어떤 효과를 주는가?'},
    {t:'기후 과학자는 불확실한 전망 수치를 청중에게 어떻게 전하는가', tr:['sci'], d:'기후 변화를 다룬 과학 강연·발표 영상', c:'청중 분석, 매체 자료 활용', q:'기후 과학 강연에서 발표자는 불확실성이 있는 전망 수치를 청중 수준에 맞추기 위해 어떤 표현과 매체 자료를 쓰는가?'},
    {t:'같은 지식을 다룬 1분 숏폼과 긴 강연 영상의 내용 조직 차이', tr:['hum','art'], d:'같은 주제를 다룬 숏폼 영상과 긴 강연 영상', c:'내용 조직, 청중 분석', q:'같은 지식을 전하는 숏폼 영상과 긴 강연은 내용 조직 방식이 어떻게 다르며, 그 차이는 청중의 특성과 어떤 관련이 있는가?'}]},
  {id:'discussion', g:'화법', name:'토의',
@@ -402,7 +403,7 @@ const AREAS = [
             ['새말의 형성','합성, 파생, 줄임 등으로 새로 만들어진 말'],
             ['어휘의 종류','고유어, 한자어, 외래어']],
   topics:[
-   {t:'다듬은 말은 살아남는가: 다듬은 말과 원래 외래어의 사용 횟수 비교', tr:['sci','hum'], d:'뉴스 검색으로 센 다듬은 말과 원래 외래어의 사용 횟수', c:'어휘의 종류(고유어·한자어·외래어), 새말', q:'다듬은 말과 원래 외래어가 기사에서 쓰이는 횟수는 어떻게 다르며, 살아남는 다듬은 말에는 어떤 공통점이 있는가?'},
+   {t:'다듬은 말은 왜 자리 잡지 못할까: 다듬은 말과 원래 외래어가 기사에서 쓰이는 맥락 비교', tr:['sci','hum'], d:'다듬은 말과 원래 외래어가 함께 쓰인 기사', c:'어휘의 종류(고유어·한자어·외래어), 새말', q:'기사에서 다듬은 말과 원래 외래어는 각각 어떤 맥락에서 쓰이며, 자리 잡은 다듬은 말에는 어떤 특징이 있는가?'},
    {t:'"심심한 사과"·"금일" 문해력 논란 속 한자어 분석', tr:['hum'], d:'논란이 된 어휘 사례와 관련 기사', c:'한자어, 형태소', q:'문해력 논란이 된 한자어는 어떤 형태소로 이루어져 있으며, 고유어와 소리가 같아 생기는 오해에는 어떤 유형이 있는가?'},
    {t:'생성형 AI 분야 새말의 형성 방식', tr:['sci'], d:'AI 관련 기사·누리집에서 모은 새말', c:'합성어·파생어, 외래어', q:'생성형 AI 분야의 새말은 주로 어떤 방식으로 만들어지며, 외래어와 우리말 요소는 어떻게 결합하는가?'}]},
  {id:'sentence', g:'문법', name:'문장',
@@ -511,7 +512,7 @@ const STEPS = [
    {k:'q_idea1', type:'text', label:'떠오른 질문 ①', req:true, ph:'무엇인가? 어떠한가?'},
    {k:'q_idea2', type:'text', label:'떠오른 질문 ②', ph:'왜 그런가? 어떻게 다른가?'},
    {k:'q_idea3', type:'text', label:'떠오른 질문 ③', ph:'어떤 영향을 주는가? 어떻게 바꿀 수 있는가?',
-    help:H('①은 확인, ②는 원인·비교, ③은 평가·적용 질문으로 써 보세요.',['예) 약 안내문에 피동 표현이 많은가? → 왜 피동 표현을 쓰는가? → 독자의 이해에 어떤 영향을 주며, 어떻게 고쳐 쓸 수 있는가?'])},
+    help:H('①은 확인, ②는 원인·비교, ③은 평가·적용 질문으로 써 보세요.',[{gr:'예) 약 안내문에 피동 표현이 쓰이는가? → 왜 피동 표현을 쓰는가? → 독자의 이해에 어떤 영향을 주며, 어떻게 고쳐 쓸 수 있는가?', hw:'예) 신제품 발표에는 어떤 설득 전략이 쓰이는가? → 왜 그 전략을 쓰는가? → 제품의 성격에 따라 설득 전략은 어떻게 달라지며, 청중에게 어떤 효과를 주는가?'}])},
    {k:'q_final', type:'area', label:'최종 탐구 질문', req:true, rows:2, skill:'문제 설정',
     ph:'예: 일반의약품 안내문의 문장에서 안은문장과 피동 표현은 독자의 이해에 어떤 영향을 주며, 어떻게 고쳐 쓸 수 있는가?'},
    {k:'q_chk', type:'checks', label:'질문 점검', hint:'네 가지에 모두 해당하면 좋은 탐구 질문이에요.',
@@ -553,14 +554,14 @@ const STEPS = [
   desc:'발견한 것을 정리하고, 그 발견이 맞는지 따져 본 뒤, 다른 배움과 잇고 진로·관심 분야에 적용해요.',
   blocks:[
    {type:'sub', text:'3-1 발견과 해석'},
-   {type:'html', html:`<div class="callout"><b>발견은 세 칸으로 나누어 써요</b><b>발견한 것</b>에는 "흥미로웠다" 같은 느낌이 아니라 <mark>"~이다"처럼 분석으로 알게 된 사실</mark>을 한 문장으로 써요. <b>근거</b>에는 어떤 분석에서 나왔는지와 숫자를, <b>해석</b>에는 왜 그런지, 그것이 무엇을 뜻하는지를 써요.</div>`},
+   {type:'html', html:`<div class="callout"><b>발견은 세 칸으로 나누어 써요</b><b>발견한 것</b>에는 "흥미로웠다" 같은 느낌이 아니라 <mark>"~이다"처럼 분석으로 알게 된 사실</mark>을 한 문장으로 써요. <b>근거</b>에는 그 사실이 어떤 분석에서 나왔는지 고르고 그 분석에서 드러난 점을, <b>해석</b>에는 왜 그런지, 그것이 무엇을 뜻하는지를 써요.</div>`},
    {type:'finds'},
    {type:'sub', text:'3-2 선행 자료와 견주기', badge:'prior'},
    {type:'html', html:`<p class="hint" style="margin-top:-4px">국립국어원 누리집 자료, 학술 논문(RISS·KCI 검색), 신문 기사, 관련 책 등에서 내 주제를 먼저 다룬 자료를 찾아 <b>내 발견</b>과 견주어요.</p>`},
    {k:'prior_src', type:'area', label:'찾은 선행 자료', rows:2, req:'deep', skill:'자료 탐색',
     ph:'자료 제목, 쓴 사람·기관, 출처'},
    {k:'prior_cmp', type:'area', label:'내 발견과 같은 점 · 다른 점', rows:3, req:'deep', skill:'비판적 읽기',
-    ph:'예: 선행 자료처럼 피동 표현이 이해를 늦추는 경우가 있었다. 다만 내 자료에서는 피동 표현보다 주어가 아예 없는 문장이 더 많았다.'},
+    ph:''},
    {type:'sub', text:'3-3 흔들어 보기', badge:'shake'},
    {type:'html', html:`<p class="hint" style="margin-top:-4px">내 발견을 일부러 흔들어 보는 단계예요. 탐구가 가장 깊어지는 곳이니 진지하게 써 보세요.</p>`},
    {type:'shake'},
@@ -591,7 +592,7 @@ const STEPS = [
     ph:'예: 처음에는 피동 표현만 문제라고 생각했지만, 주어를 생략하는 습관과 딱딱한 종결 표현이 함께 작용한다는 것을 알게 되었다.'},
    {k:'summary', type:'area', label:'탐구 한 줄 요약', req:true, rows:4, max:250, skill:'요약과 표현', drafter:true,
     hint:'계기 → 방법 → 발견 → 잇기·적용 순서로 150~250자 정도로 써요. 아래 버튼을 누르면 앞에서 쓴 내용이 "재료"로 모여요. 그 재료를 이어 한 문단으로 다듬으세요.',
-    ph:'예: 약 복용 안내문이 읽기 어려운 까닭을 궁금해하며, 일반의약품 5종의 안내 문장 30개를 문장의 짜임·피동 표현·종결 표현 기준으로 분석함. ...'}
+    ph:''}
   ]},
 
  {id:'submit', nav:'제출하기', kicker:'마무리', title:'제출하기',
@@ -625,18 +626,59 @@ const LINKS = [
  ['link_a','이전 배움과 잇기','1학년 국어, 1학기 수업, 예전에 했던 탐구와 이번 탐구를 이어 보아요.','예: 1학년 국어에서 배운 매체 자료의 신뢰성 평가 방법을 토론의 근거 자료 분석에 다시 적용했다. 그 결과 …'],
  ['link_b','다른 과목과 잇기','다른 과목에서 배운 개념과 견주거나 함께 써 보아요. (예: 문장 – 영어의 수동태 / 발음 – 물리·정보의 음성 신호 / 국어사 – 한국사의 세종 시대 / 토의·토론 – 사회·윤리의 공론장)','예: 영어의 수동태와 견주어 보니, 영어 안내문은 명령문으로 행동하는 사람을 바로 겨냥했다. 국어 안내문이 …'],
  ['link_c','앞으로 잇기','이 탐구를 이어 갈 다음 탐구를 자료와 방법까지 구체적으로 계획해요.','예: 같은 기준으로 노인용 안내문과 어린이 보호자용 안내문을 비교해, 독자에 따라 문장 짜임이 어떻게 달라지는지 탐구하고 싶다. 자료는 …']];
+const EXPH = {
+ c_concept:{gr:'예: 피동 표현 — 주어가 다른 대상의 행동을 입게 됨을 나타내는 표현. 피동문으로 바꾸면 행동한 사람이 문장에서 빠지기도 한다.',
+            hw:'예: 설득 전략 — 청중을 설득하는 방법. 근거와 자료로 논리에 호소하는 이성적 설득, 청중의 감정에 호소하는 감성적 설득, 말하는 이의 신뢰성에 기대는 인성적 설득이 있다.'},
+ c_scene:{gr:'예: 피동 표현을 배우며 능동문을 피동문으로 바꾸어 보았을 때, 행동한 사람이 문장에서 빠질 수 있다는 것을 확인했다.',
+          hw:'예: 연설문을 읽고 문장마다 어떤 설득 전략이 쓰였는지 표시해 보는 활동을 했다.'},
+ c_wonder:{gr:'예: 감기약 설명서를 읽는데 누가 무엇을 하라는 것인지 한 번에 이해되지 않았다. 그 까닭이 문법과 관련 있을지 궁금했다.',
+           hw:'예: 기업의 신제품 발표도 청중을 설득하는 말하기인데, 연설과 같은 설득 전략을 쓰는지 궁금했다.'},
+ c_link:{gr:'예: 약사는 복약 지도로 약 먹는 방법을 설명한다. 약 안내문의 문장이 어렵다면 그 원인을 문법으로 찾아 고칠 수 있을 것이다.',
+         hw:'예: 마케팅 기획자는 제품을 알리는 발표를 준비한다. 신제품 발표의 설득 전략을 분석하면 청중을 고려한 말하기를 배울 수 있을 것이다.'},
+ c_topic:{gr:'예: 약 복용 안내문의 문장은 왜 읽기 어려운가', hw:'예: 신제품 발표는 어떤 설득 전략으로 청중을 사로잡는가'},
+ q_final:{gr:'예: 일반의약품 안내문의 문장에서 안은문장과 피동 표현은 독자의 이해에 어떤 영향을 주며, 어떻게 고쳐 쓸 수 있는가?',
+          hw:'예: 기업 신제품 발표는 어떤 설득 전략을 중심으로 쓰며, 그 전략은 제품의 성격에 따라 어떻게 달라지는가?'},
+ chk_fix:{gr:'예: 처음에는 원문만 옮겨 적고 "왜 그런가"를 쓰지 않은 분석이 있었다. 그 분석에 독자가 겪는 어려움과 그 까닭을 덧붙이고, 내용이 겹치는 분석 하나를 다른 자료로 바꾸었다.',
+          hw:'예: 처음에는 발표 문장을 옮겨 적기만 하고 왜 그 전략을 썼는지 쓰지 않은 분석이 있었다. 그 분석에 청중에게 주는 효과와 그 까닭을 덧붙였다.'},
+ find1_w:{gr:'예: 약 안내문은 약을 먹는 사람을 문장에 드러내지 않고 설명하는 경향이 있다.', hw:'예: 성능이 중요한 제품의 발표는 이성적 설득을 중심으로 청중을 설득한다.'},
+ find1_e:{gr:'예: 분석 1과 4 모두 "약"이 주어라서 약을 먹는 사람이 문장에 나타나지 않는다.', hw:'예: 분석 1과 3 모두 성능을 소개할 때 이전 제품과 견주는 근거를 들었다.'},
+ find1_m:{gr:'예: 안내문이 "약"을 주어로 삼거나 주어를 생략해 설명하다 보니, 독자가 자기가 해야 할 행동으로 받아들이기 어렵다.',
+          hw:'예: 청중이 그 제품에서 가장 궁금해하는 것이 성능이기 때문에, 발표자는 근거를 앞세우는 설득을 고른다.'},
+ prior_cmp:{gr:'예: 선행 자료처럼 피동 표현이 이해를 늦추는 경우가 있었다. 다만 내 자료에서는 능동문인데도 주어를 생략해 행동하는 사람이 드러나지 않는 문장이 있었다는 점이 달랐다.',
+            hw:'예: 선행 자료처럼 발표에서는 이성적 설득이 중요했다. 다만 내 자료에서는 생활 속에서 쓰는 제품일수록 감성적 설득이 중심이 된다는 점이 달랐다.'},
+ limit:{gr:'예: 일반의약품 안내문만 보았고, 실제 독자가 어떻게 받아들이는지는 확인하지 못했다. 원문과 고친 문장을 친구들에게 읽게 하고 어느 쪽이 더 잘 이해되는지 물어보면 보완할 수 있다.',
+        hw:'예: 발표 영상 세 편의 앞부분만 보았고, 청중이 실제로 어떻게 받아들였는지는 확인하지 못했다. 발표에 대한 기사나 반응을 함께 살펴보면 보완할 수 있다.'},
+ link_b:{gr:'예: 영어의 수동태와 견주어 보니, 영어 안내문은 명령문으로 약을 먹는 사람을 바로 겨냥했다. 국어 안내문이 …',
+         hw:'예: 사회 시간에 배운 합리적 선택의 개념과 견주어 보니, 신제품 발표의 이성적 설득은 …'},
+ link_c:{gr:'예: 같은 관점으로 노인용 안내문과 어린이 보호자용 안내문을 비교해, 독자에 따라 문장 짜임이 어떻게 달라지는지 탐구하고 싶다. 자료는 …',
+         hw:'예: 같은 관점으로 공익 캠페인 발표를 분석해, 상품이 아닌 공공 메시지에서는 설득 전략이 어떻게 달라지는지 탐구하고 싶다. 자료는 …'},
+ apply_body:{gr:'예: [고쳐 쓰기안]\n원문: 이 약은 식후 30분에 복용되어야 한다.\n고친 문장: 식사하고 30분 뒤에 드세요.\n고쳐 쓰기 원칙: ① 행동하는 사람을 드러낸다 ② 한 문장에 행동 하나 ③ ...',
+             hw:'예: [신제품 발표 설계 체크리스트]\n① 청중은 누구인가\n② 이 제품에서 청중이 가장 궁금해할 것은 무엇인가\n③ 그에 맞는 중심 설득 전략은 무엇인가\n④ 발표의 처음과 끝에서 신뢰를 어떻게 쌓을 것인가'},
+ change:{gr:'예: 처음에는 피동 표현만 문제라고 생각했지만, 주어를 생략하는 습관과 딱딱한 종결 표현이 함께 작용한다는 것을 알게 되었다.',
+         hw:'예: 처음에는 발표가 연설과 같은 방식으로 설득한다고 생각했지만, 제품의 성격과 청중의 관심에 따라 중심이 되는 설득 전략이 달라진다는 것을 알게 되었다.'},
+ summary:{gr:'예: 약 복용 안내문이 읽기 어려운 까닭을 궁금해하며, 일반의약품 안내문의 문장을 문장의 짜임·피동 표현·종결 표현의 관점에서 분석함. ...',
+          hw:'예: 신제품 발표가 연설과 같은 설득 전략을 쓰는지 궁금해하며, 발표 영상 세 편의 문장을 이성적·감성적·인성적 설득의 관점에서 분석함. ...'}
+};
+const grp = () => ((AREA(v('area'))||{}).g==='화법' ? 'hw' : 'gr');
+const phAttr = (k, fallback) => EXPH[k] ? `placeholder="${esc(EXPH[k][grp()])}" data-phk="${k}"` : `placeholder="${esc(fallback||'')}"`;
+function applyGroup(){
+  const g=grp();
+  document.body.classList.toggle('g-hw', g==='hw'); document.body.classList.toggle('g-gr', g!=='hw');
+  document.querySelectorAll('[data-phk]').forEach(el=>{ const e=EXPH[el.dataset.phk]; if(e) el.placeholder=e[g]; });
+  renderLists();
+}
 const FINDS = [
- {n:1, w:'예: 약 안내문에는 약을 먹는 사람이 드러나지 않는 문장이 많다.', e:'예: 분석 1, 4 / 30문장 중 18문장', m:'예: 안내문이 "약"을 주어로 삼거나 주어를 생략해 설명하다 보니, 독자가 자기가 해야 할 행동으로 받아들이기 어렵다.'},
- {n:2, w:'두 번째로 알게 된 사실', e:'어떤 분석에서, 몇 개 중 몇 개', m:'왜 그런가, 무엇을 뜻하나'},
- {n:3, w:'세 번째로 알게 된 사실', e:'어떤 분석에서, 몇 개 중 몇 개', m:'왜 그런가, 무엇을 뜻하나'}];
+ {n:1, w:'알게 된 사실', e:'고른 분석에서 무엇이 보였나', m:'예: 안내문이 "약"을 주어로 삼거나 주어를 생략해 설명하다 보니, 독자가 자기가 해야 할 행동으로 받아들이기 어렵다.'},
+ {n:2, w:'두 번째로 알게 된 사실', e:'고른 분석에서 무엇이 보였나', m:'왜 그런가, 무엇을 뜻하나'},
+ {n:3, w:'세 번째로 알게 된 사실', e:'고른 분석에서 무엇이 보였나', m:'왜 그런가, 무엇을 뜻하나'}];
 const ROWF = [['src','자료 번호'],['quote','분석할 부분 (원문)'],['concept','적용한 개념·기준'],['analysis','분석 — 무엇이 보이고, 왜 그런가'],['doubt','남은 의문']];
 
 /* =========================================================
    3. 상태 · 저장
    ========================================================= */
 const KEY = 'malja-tamgu-record-v1';
-let S = {f:{}, rows:[], step:'start', imgs:[], data:[], crit:[]};
-try{ const raw = localStorage.getItem(KEY); if(raw){ const o = JSON.parse(raw); if(o && o.f) S = Object.assign({f:{},rows:[],step:'start',imgs:[],data:[],crit:[]}, o);} }catch(e){}
+let S = {f:{}, rows:[], step:'start', imgs:[], data:[], crit:[], findRows:{}};
+try{ const raw = localStorage.getItem(KEY); if(raw){ const o = JSON.parse(raw); if(o && o.f) S = Object.assign({f:{},rows:[],step:'start',imgs:[],data:[],crit:[],findRows:{}}, o);} }catch(e){}
 const v = k => (S.f[k] ?? '');
 const filled = k => String(v(k)).trim().length > 0;
 const mode = () => MODE[v('mode')] || MODE.basic;
@@ -669,7 +711,7 @@ function helpHtml(h){
   if(!h) return '';
   return `<details class="help"><summary>작성 도움</summary><div class="help-body">
     <b>작성 공식</b><div class="formula">${esc(h.formula)}</div>
-    ${h.coach?.length ? `<b>스스로 던져 볼 질문</b><ul>${h.coach.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}</div></details>`;
+    ${h.coach?.length ? `<b>스스로 던져 볼 질문</b><ul>${h.coach.map(c=>typeof c==='object'?`<li><span data-g="gr">${esc(c.gr)}</span><span data-g="hw">${esc(c.hw)}</span></li>`:`<li>${esc(c)}</li>`).join('')}</ul>`:''}</div></details>`;
 }
 function fieldHtml(f){
   const head = `<div class="f-head"><${f.type==='radio'||f.type==='checks'||f.type==='area'&&f.k==='area'?'span class="lab"':'label for="'+f.k+'"'}>${esc(f.label)}${reqMark(f)}</${f.type==='radio'||f.type==='checks'||(f.type==='area'&&f.k==='area')?'span':'label'}>${f.skill?`<span class="skill">${f.skill}</span>`:''}</div>${f.hint?`<p class="hint">${f.hint}</p>`:''}`;
@@ -677,9 +719,9 @@ function fieldHtml(f){
   if(f.k==='area'){ // 영역 선택
     body = ['화법','문법'].map(g=>`<div class="grp-label">${g}</div><div class="choices c5">${AREAS.filter(a=>a.g===g).map(a=>`<label class="choice"><input type="radio" name="area" value="${a.id}" data-k="area"><span>${a.name}</span></label>`).join('')}</div>`).join('');
   } else if(f.type==='text'){
-    body = `<input type="text" id="${f.k}" data-k="${f.k}" placeholder="${esc(f.ph||'')}">`;
+    body = `<input type="text" id="${f.k}" data-k="${f.k}" ${phAttr(f.k,f.ph)}>`;
   } else if(f.type==='area'){
-    body = `<textarea id="${f.k}" data-k="${f.k}" rows="${f.rows||3}" placeholder="${esc(f.ph||'')}"></textarea>`
+    body = `<textarea id="${f.k}" data-k="${f.k}" rows="${f.rows||3}" ${phAttr(f.k,f.ph)}></textarea>`
          + (f.max?`<div class="count" data-count="${f.k}"></div>`:'')
          + (f.drafter?`<button class="mini" data-act="draft" style="margin-top:6px">앞에서 쓴 내용으로 재료 모으기</button>`:'');
   } else if(f.type==='radio'){
@@ -713,11 +755,12 @@ function blockHtml(b){
       <details class="help"><summary>분석 쓰는 법</summary><div class="help-body"><b>작성 공식</b><div class="formula">[원문 표현]은 [개념]에 해당한다 → 그래서 [효과·문제]가 생긴다 → 그 까닭은 [해석]</div><b>스스로 던져 볼 질문</b><ul><li>원문을 옮겨 적기만 하고 끝나지 않았나요?</li><li>독자·청중의 입장에서 이 표현은 어떻게 받아들여질까요?</li></ul></div></details>`;
     case 'shake': return `<div id="shakeBox">${SHAKES.map(s=>`<div class="shake" data-shake="${s[0]}"><label><input type="checkbox" data-k="${s[0]}_on"><span><b>${s[1]}</b><small>${s[2]}</small></span></label><textarea data-k="${s[0]}" rows="4" placeholder="내 자료 가운데 무엇이, 어떻게 흔들렸고, 그래서 내 해석은 어떻게 달라졌는지 써요."></textarea></div>`).join('')}</div>`;
     case 'flow': return `<div class="field"><div class="f-head"><span class="lab">탐구 흐름<span class="req">필수</span></span><span class="skill">구조화</span></div><p class="hint">각 칸을 한두 문장으로 짧게 써요. "잇기"는 심화 탐구만 필수예요.</p><div class="flow">${FLOW.map(x=>`<div class="fl"><label for="${x[0]}">${x[1]}</label><textarea id="${x[0]}" data-k="${x[0]}" rows="4"></textarea></div>`).join('')}</div></div>`;
-    case 'links': return `<div id="linkBox">${LINKS.map(s=>`<div class="shake" data-shake="${s[0]}"><label><input type="checkbox" data-k="${s[0]}_on"><span><b>${s[1]}</b><small>${s[2]}</small></span></label><textarea data-k="${s[0]}" rows="4" placeholder="${esc(s[3])}"></textarea></div>`).join('')}</div>`;
+    case 'links': return `<div id="linkBox">${LINKS.map(s=>`<div class="shake" data-shake="${s[0]}"><label><input type="checkbox" data-k="${s[0]}_on"><span><b>${s[1]}</b><small>${s[2]}</small></span></label><textarea data-k="${s[0]}" rows="4" ${phAttr(s[0],s[3])}></textarea></div>`).join('')}</div>`;
     case 'finds': return FINDS.map(f=>`<div class="field"><div class="f-head"><span class="lab">발견 ${f.n}${f.n===1?'<span class="req">필수</span>':'<span class="opt">선택</span>'}</span>${f.n===1?'<span class="skill">해석과 논증</span>':''}</div>
-      <div class="fgrid"><div><label for="find${f.n}_w">발견한 것 (한 문장)</label><input type="text" id="find${f.n}_w" data-k="find${f.n}_w" placeholder="${esc(f.w)}"></div>
-      <div><label for="find${f.n}_e">근거 — 어떤 분석에서, 몇 개 중 몇 개</label><input type="text" id="find${f.n}_e" data-k="find${f.n}_e" placeholder="${esc(f.e)}"></div>
-      <div><label for="find${f.n}_m">해석 — 왜 그런가, 무엇을 뜻하나</label><textarea id="find${f.n}_m" data-k="find${f.n}_m" rows="3" placeholder="${esc(f.m)}"></textarea></div></div></div>`).join('');
+      <div class="fgrid"><div><label for="find${f.n}_w">발견한 것 (한 문장)</label><input type="text" id="find${f.n}_w" data-k="find${f.n}_w" ${phAttr('find'+f.n+'_w', f.w)}></div>
+      <div><label>근거가 된 분석${f.n===1?' <span class="req">필수</span>':''} <span class="opt">눌러서 고르기</span></label><div class="fpick" data-fn="${f.n}"></div></div>
+      <div><label for="find${f.n}_e">분석에서 드러난 점 <span class="opt">선택</span></label><input type="text" id="find${f.n}_e" data-k="find${f.n}_e" ${phAttr('find'+f.n+'_e', f.e)}></div>
+      <div><label for="find${f.n}_m">해석 — 왜 그런가, 무엇을 뜻하나</label><textarea id="find${f.n}_m" data-k="find${f.n}_m" rows="3" ${phAttr('find'+f.n+'_m', f.m)}></textarea></div></div></div>`).join('');
     case 'images': return `<div class="field"><div class="f-head"><span class="lab">결과물 이미지·PDF 넣기<span class="opt">선택</span></span></div>
       <p class="hint">카드 뉴스·인포그래픽·사진처럼 <b>한눈에 보는 결과물</b>을 <b>jpg·png 이미지나 PDF</b>로 넣으면 기록지 PDF에 함께 출력돼요.</p>
       <ul class="hint" style="margin:-4px 0 10px;padding-left:18px">
@@ -776,6 +819,7 @@ function renderMode(){
   document.querySelectorAll('[data-shake-req]').forEach(el=> el.textContent = `${mode().shake}개 이상 필수`);
   document.querySelectorAll('[data-link-req]').forEach(el=>{ el.textContent = mode().link ? `심화 ${mode().link}개 이상 필수` : '선택'; el.className = mode().link ? 'req' : 'opt'; });
   while(S.rows.length < mode().rows) S.rows.push({});
+  S.rows.forEach(r=>{ if(!r.id) r.id=uid(); });
   renderRows();
 }
 function rowDone(r){ return (r.srcIds||[]).some(id=>dataById(id)) && (r.critIds||[]).some(id=>critById(id)) && ['quote','analysis'].every(k=>String(r[k]||'').trim()); }
@@ -819,10 +863,12 @@ function refreshChips(){
   document.querySelectorAll('.spick').forEach(el=>{ const i=+el.dataset.ri; el.innerHTML=srcPicker(S.rows[i]||{},i); });
   document.querySelectorAll('.rowcard').forEach(el=>{ const r=S.rows[+el.dataset.row]; if(!r) return; const st=el.querySelector('.st'); const ok=rowDone(r); st.textContent=ok?'✔ 작성 완료':'작성 중'; st.classList.toggle('ok',ok); });
 }
-const DPH=[['A 감기약 첨부 문서','제조사 누리집 (주소, 확인한 날짜)'],['B 해열제 첨부 문서','제품 상자 안 설명서']];
-const CPH=[['피동 표현','문장에 행동하는 사람이 드러나는지 본다'],['문장의 짜임','안은문장이 얼마나 길게 이어지는지 본다']];
+const DPHS={gr:[['A 감기약 첨부 문서','제조사 누리집 (주소, 확인한 날짜)'],['B 해열제 첨부 문서','제품 상자 안 설명서']],
+           hw:[['가 회사 스마트폰 신제품 발표 영상','공식 영상 채널 (주소, 확인한 날짜)'],['나 회사 전기차 신제품 발표 영상','공식 영상 채널']]};
+const CPHS={gr:[['피동 표현','문장에 행동하는 사람이 드러나는지 본다'],['문장의 짜임','안은문장이 얼마나 길게 이어지는지 본다']],
+           hw:[['설득 전략','문장마다 이성적·감성적·인성적 설득 가운데 무엇인지 본다'],['청중 분석','청중을 부르거나 청중의 일상에서 출발하는 표현이 있는지 본다']]};
 function renderLists(){
-  S.data=S.data||[]; S.crit=S.crit||[];
+  S.data=S.data||[]; S.crit=S.crit||[]; const DPH=DPHS[grp()], CPH=CPHS[grp()];
   while(S.data.length<2) S.data.push({id:uid()});
   while(S.crit.length<2) S.crit.push({id:uid()});
   const db=document.getElementById('dataBox');
@@ -835,6 +881,16 @@ function renderLists(){
     <input type="text" data-ck="c" data-ci="${i}" value="${esc(c.c)}" placeholder="${i<2?'예: '+CPH[i][0]:'수업 개념'}">
     <input type="text" data-ck="look" data-ci="${i}" value="${esc(c.look)}" placeholder="${i<2?'예: '+CPH[i][1]:'이 개념으로 살펴볼 것'}">
     ${S.crit.length>1?`<button class="ldel" data-act="delcrit" data-i="${i}" title="이 관점 지우기" aria-label="관점 ${i+1} 지우기">×</button>`:'<span></span>'}</div>`).join('');
+}
+const rowHas=r=>['quote','analysis'].some(k=>String(r[k]||'').trim());
+function findLabel(n){ return ((S.findRows||{})[n]||[]).map(id=>S.rows.findIndex(r=>r.id===id)).filter(i=>i>=0 && rowHas(S.rows[i])).map(i=>'분석 '+(i+1)).join(', '); }
+function renderFindChips(){
+  document.querySelectorAll('.fpick').forEach(el=>{
+    const n=el.dataset.fn; const sel=(S.findRows||{})[n]||[];
+    const list=S.rows.map((r,i)=>({r,i})).filter(x=>rowHas(x.r));
+    el.innerHTML = list.length ? `<div class="cchips">${list.map(x=>`<button type="button" class="cchip ${sel.includes(x.r.id)?'on':''}" data-act="fchip" data-fn="${n}" data-id="${x.r.id}" title="${esc(String(x.r.quote||'').slice(0,60))}">분석 ${x.i+1}</button>`).join('')}</div>`
+      : `<p class="hint" style="margin:4px 0 0">2-2 분석표를 먼저 쓰면 여기서 분석을 골라요.</p>`;
+  });
 }
 function migrate(){
   S.data=S.data||[]; S.crit=S.crit||[];
@@ -864,14 +920,14 @@ function renderCount(){
   });
 }
 function applyState(){ /* 상태를 화면에 반영 */
-  migrate(); renderLists();
+  migrate(); applyGroup();
   document.querySelectorAll('[data-k]').forEach(el=>{
     const k = el.dataset.k;
     if(el.type==='radio') el.checked = v(k)===el.value;
     else if(el.type==='checkbox') el.checked = !!S.f[k];
     else el.value = v(k);
   });
-  renderArea(); renderMode(); renderShake(); renderCount(); renderImgs(); renderConceptRem(); updateWho(); updateProgress();
+  renderArea(); renderMode(); renderShake(); renderCount(); renderImgs(); renderConceptRem(); renderFindChips(); updateWho(); updateProgress();
 }
 function updateWho(){
   const n = v('sname').trim(), id = v('sid').trim(), a = AREA(v('area'));
@@ -895,7 +951,7 @@ function unitsOf(st){
       for(let i=0;i<min;i++) push(`다른 배움과 잇기 ${i+1}`, n>i); return; }
     if(f.type==='datalist'){ push('분석할 언어 자료 (자료명과 출처)', (S.data||[]).some(d=>String(d.name||'').trim()&&String(d.src||'').trim())); return; }
     if(f.type==='critlist'){ push('개념을 분석 관점으로 바꾸기', (S.crit||[]).some(c=>String(c.c||'').trim()&&String(c.look||'').trim())); return; }
-    if(f.type==='finds'){ [['w','발견한 것'],['e','근거'],['m','해석']].forEach(x=>push(`발견 1 · ${x[1]}`, filled('find1_'+x[0]))); return; }
+    if(f.type==='finds'){ push('발견 1 · 발견한 것', filled('find1_w')); push('발견 1 · 근거가 된 분석', !!findLabel(1)); push('발견 1 · 해석', filled('find1_m')); return; }
     if(!f.k || !f.req) return;
     if(f.req==='deep' && v('mode')!=='deep') return;
     if(f.type==='checks'){ if(f.req==='all') f.items.forEach(i=>push(i[1], !!S.f[i[0]])); return; }
@@ -929,7 +985,7 @@ function updateProgress(){
    6. 이동 · 이벤트
    ========================================================= */
 function go(id){
-  S.step=id; save(); renderConceptRem();
+  S.step=id; save(); renderConceptRem(); renderFindChips();
   document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on', s.dataset.step===id));
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('on', b.dataset.nav===id));
   updateProgress();
@@ -948,6 +1004,7 @@ document.addEventListener('input', e=>{
   else if(el.type==='checkbox') S.f[k]=el.checked;
   else S.f[k]=el.value;
   if(k==='area'||k==='track') renderArea();
+  if(k==='area') applyGroup();
   if(k==='mode') renderMode();
   if(k.endsWith('_on')||k==='apply_sep') renderShake();
   if(k==='c_concept') renderConceptRem();
@@ -960,8 +1017,13 @@ document.addEventListener('click', e=>{
   const g=e.target.closest('[data-go]'); if(g){ go(g.dataset.go); return; }
   const b=e.target.closest('[data-act]'); if(!b) return;
   const act=b.dataset.act;
-  if(act==='addrow'){ if(S.rows.length>=12){alert('분석은 12개까지 추가할 수 있어요.');return;} S.rows.push({}); renderRows(); save(); updateProgress(); }
-  if(act==='delrow'){ S.rows.splice(+b.dataset.i,1); renderRows(); save(); updateProgress(); }
+  if(act==='addrow'){ if(S.rows.length>=12){alert('분석은 12개까지 추가할 수 있어요.');return;} S.rows.push({id:uid()}); renderRows(); renderFindChips(); save(); updateProgress(); }
+  if(act==='delrow'){ const gone=S.rows[+b.dataset.i]; S.rows.splice(+b.dataset.i,1);
+    Object.keys(S.findRows||{}).forEach(n=>{ S.findRows[n]=(S.findRows[n]||[]).filter(x=>x!==gone.id); });
+    renderRows(); renderFindChips(); save(); updateProgress(); }
+  if(act==='fchip'){ const n=b.dataset.fn, id=b.dataset.id; S.findRows=S.findRows||{}; const sel=S.findRows[n]||[];
+    S.findRows[n]=(sel.includes(id)?sel.filter(x=>x!==id):sel.concat(id)).sort((x,y)=>S.rows.findIndex(r=>r.id===x)-S.rows.findIndex(r=>r.id===y));
+    renderFindChips(); save(); updateProgress(); }
   if(act==='alltopics'){ showAllTopics=!showAllTopics; renderArea(); }
   if(act==='cchip'||act==='schip'){ const r=S.rows[+b.dataset.ri], id=b.dataset.id, key=act==='cchip'?'critIds':'srcIds';
     const list=act==='cchip'?S.crit:S.data; const sel=r[key]||[];
@@ -992,7 +1054,7 @@ document.addEventListener('click', e=>{
   if(act==='pdf') doPrint();
   if(act==='save') saveFile();
   if(act==='load') document.getElementById('fileIn').click();
-  if(act==='reset'){ if(confirm('정말 모든 내용을 지울까요? 지운 내용은 되돌릴 수 없어요.\n(지우기 전에 파일로 저장해 두면 안전해요.)')){ S={f:{},rows:[],step:'start',imgs:[],data:[],crit:[]}; localStorage.removeItem(KEY); applyState(); go('start'); } }
+  if(act==='reset'){ if(confirm('정말 모든 내용을 지울까요? 지운 내용은 되돌릴 수 없어요.\n(지우기 전에 파일로 저장해 두면 안전해요.)')){ S={f:{},rows:[],step:'start',imgs:[],data:[],crit:[],findRows:{}}; localStorage.removeItem(KEY); applyState(); go('start'); } }
 });
 document.getElementById('btnSaveTop').onclick=saveFile;
 document.getElementById('btnPdfTop').onclick=doPrint;
@@ -1065,7 +1127,7 @@ document.getElementById('fileIn').addEventListener('change', e=>{
   rd.onload=()=>{ try{ const o=JSON.parse(rd.result);
       if(o.app!=='malja-tamgu' || !o.f) throw 0;
       if(!confirm('불러온 파일로 지금 내용을 바꿀까요?')) return;
-      S={f:o.f, rows:Array.isArray(o.rows)?o.rows:[], step:o.step||'start', imgs:Array.isArray(o.imgs)?o.imgs.slice(0,10):[], data:Array.isArray(o.data)?o.data:[], crit:Array.isArray(o.crit)?o.crit:[]}; applyState(); save(); go(S.step);
+      S={f:o.f, rows:Array.isArray(o.rows)?o.rows:[], step:o.step||'start', imgs:Array.isArray(o.imgs)?o.imgs.slice(0,10):[], data:Array.isArray(o.data)?o.data:[], crit:Array.isArray(o.crit)?o.crit:[], findRows:(o.findRows&&typeof o.findRows==='object')?o.findRows:{}}; applyState(); save(); go(S.step);
       alert('불러왔어요. 이어서 쓰세요!');
     }catch(err){ alert('이 기록지에서 저장한 파일이 아니에요.'); } e.target.value=''; };
   rd.readAsText(file);
@@ -1092,12 +1154,12 @@ function buildPrint(){
      (cl.length?cl.map(c=>`<tr class="short"><td>${esc(c.c)}</td><td>${esc(c.look)}</td></tr>`).join(''):`<tr><td colspan="2">(비어 있음)</td></tr>`)+`</tbody></table>`;
   h+=sec('STEP 2 · 언어 자료 분석하기', dataT+critT+
      `<div class="pv-f"><div class="l">분석표</div></div><table class="pv-t"><thead><tr><th style="width:6%">분석</th><th style="width:8%">자료</th><th style="width:26%">원문</th><th style="width:14%">수업 개념</th><th>분석 내용</th></tr></thead><tbody>`+
-     (rows.length?rows.map((r,i)=>`<tr class="${(String(r.quote||'')+String(r.analysis||'')+String(r.doubt||'')).length<700?'short':''}"><td>${i+1}</td><td>${esc(srcLabel(r))}</td><td>${esc(r.quote)}</td><td>${esc(critLabel(r))}</td><td>${esc(r.analysis)}${String(r.doubt||'').trim()?`\n[남은 의문] ${esc(r.doubt)}`:''}</td></tr>`).join(''):`<tr><td colspan="5">(비어 있음)</td></tr>`)+`</tbody></table>`);
+     (rows.length?rows.map(r=>`<tr class="${(String(r.quote||'')+String(r.analysis||'')+String(r.doubt||'')).length<700?'short':''}"><td>${S.rows.indexOf(r)+1}</td><td>${esc(srcLabel(r))}</td><td>${esc(r.quote)}</td><td>${esc(critLabel(r))}</td><td>${esc(r.analysis)}${String(r.doubt||'').trim()?`\n[남은 의문] ${esc(r.doubt)}`:''}</td></tr>`).join(''):`<tr><td colspan="5">(비어 있음)</td></tr>`)+`</tbody></table>`);
   h+=sec('자기 점검', pv('점검하며 고친 점',v('chk_fix')));
   const shakes=SHAKES.filter(s=>S.f[s[0]+'_on']).map(s=>pv('흔들어 보기 — '+s[1],v(s[0]))).join('') || pv('흔들어 보기','');
   const links=LINKS.filter(s=>S.f[s[0]+'_on']).map(s=>pv('다른 배움과 잇기 — '+s[1],v(s[0]))).join('') || (v('mode')==='deep'?pv('다른 배움과 잇기',''):'');
-  const finds=[1,2,3].filter(n=>n===1||['w','e','m'].some(x=>filled(`find${n}_${x}`))).map(n=>pv('발견 '+n,
-     `발견한 것: ${String(v(`find${n}_w`)).trim()||'-'}\n근거: ${String(v(`find${n}_e`)).trim()||'-'}\n해석: ${String(v(`find${n}_m`)).trim()||'-'}`)).join('');
+  const finds=[1,2,3].filter(n=>n===1||['w','e','m'].some(x=>filled(`find${n}_${x}`))||findLabel(n)).map(n=>pv('발견 '+n,
+     `발견한 것: ${String(v(`find${n}_w`)).trim()||'-'}\n근거가 된 분석: ${findLabel(n)||'-'}`+(filled(`find${n}_e`)?`\n분석에서 드러난 점: ${String(v(`find${n}_e`)).trim()}`:'')+`\n해석: ${String(v(`find${n}_m`)).trim()||'-'}`)).join('');
   const imgs=(S.imgs||[]).length?`<div class="pv-f pv-imgblock"><div class="l">결과물 이미지</div><div class="pv-imgs ${S.imgs.length>4?'c3':''}">${S.imgs.map(d=>`<img src="${d}" alt="">`).join('')}</div></div>`:'';
   const sep=S.f.apply_sep?pv('리로스쿨에 따로 첨부한 결과물', v('apply_file')||'(파일 이름을 적지 않음)'):'';
   const prior=(v('mode')==='deep'||filled('prior_src')||filled('prior_cmp'))?pv('선행 자료',v('prior_src'))+pv('내 발견과 같은 점 · 다른 점',v('prior_cmp')):'';
@@ -1142,15 +1204,15 @@ const EX = [
    <tr><td>2 (자료 ②)</td><td>다음 사람은 이 약을 복용하기 전에 의사, 약사와 상의할 것.</td><td>문장의 짜임(명사절을 안은문장), 종결 표현</td><td>짧아서 이해는 쉬웠다. 하지만 "-ㄹ 것"으로 끝나 명령인지 안내인지 딱딱하게 느껴진다.</td></tr>
    <tr><td>3 (자료 ④)</td><td>이 약을 복용한 후 졸음이 나타날 수 있으므로 운전 등 기계 조작을 하지 말 것.</td><td>문장의 짜임(이어진문장)</td><td>까닭과 행동이 한 문장에 담겨 길지만, 까닭이 앞에 와서 행동을 납득하기 쉽다.</td></tr></table><p style="margin-top:6px">… 분석 4~5 생략</p>`,'원문을 옮겨 적는 데서 멈추지 않고 "그래서 독자에게 무슨 일이 생기는지"까지 썼어요.']]],
  ['STEP 3 · 발견 · 따져 보기 · 넓히기',[
-  ['발견 1','<b>발견한 것</b> 약 안내문에는 약을 먹는 사람이 드러나지 않는 문장이 많다.<br><b>근거</b> 분석 1, 4 / 30문장 중 18문장. 그중 피동 표현 때문인 것은 7문장뿐이다.<br><b>해석</b> 안내문이 "약"을 주어로 삼거나 주어를 생략해 설명하다 보니, 독자가 자기가 해야 할 행동으로 받아들이기 어렵다.','"흥미로웠다"가 아니라 "~이다"로 사실을 썼고, 근거를 숫자로 밝혔어요.'],
-  ['선행 자료와 견주기 (심화)','공공언어 다듬기 안내 자료에서 불필요한 피동 표현을 줄이라는 권고를 찾았다. 내 분석도 같은 방향이었지만, 내 자료에서는 피동 표현보다 <b>주어가 아예 없는 문장</b>이 더 많았다는 점이 달랐다.','선행 자료를 요약만 하지 않고 내 결과와 <b>다른 점</b>을 찾았어요.'],
-  ['흔들어 보기 — 교과서 설명에서 벗어나는 사례','수업에서는 피동 표현이 행동 주체를 숨긴다고 배웠지만, 내 자료에서는 <b>능동문인데도</b> 주어가 없는 문장이 더 많았다. 국어는 주어를 자주 생략하므로, 안내문이 어려운 까닭은 피동 표현 하나가 아니라 "주어 생략"과 "딱딱한 종결 표현"이 함께 작용한 결과라고 해석을 고쳤다.','탐구가 가장 깊어진 순간이에요. 교과서 설명을 확인하는 데서 멈추지 않고, 들어맞지 않는 지점을 찾아 해석을 스스로 고쳤어요.'],
+  ['발견 1','<b>발견한 것</b> 약 안내문은 약을 먹는 사람을 문장에 드러내지 않고 설명하는 경향이 있다.<br><b>근거가 된 분석</b> 분석 1, 4<br><b>분석에서 드러난 점</b> 두 문장 모두 "약"이 주어라서 약을 먹는 사람이 문장에 나타나지 않는다. 분석 4는 피동 표현이 아닌데도 주어가 생략되어 있다.<br><b>해석</b> 안내문이 "약"을 주어로 삼거나 주어를 생략해 설명하다 보니, 독자가 자기가 해야 할 행동으로 받아들이기 어렵다.','"흥미로웠다"가 아니라 "~이다"로 사실을 썼고, 근거가 된 분석을 골라 무엇이 드러났는지 밝혔어요.'],
+  ['선행 자료와 견주기 (심화)','공공언어 다듬기 안내 자료에서 불필요한 피동 표현을 줄이라는 권고를 찾았다. 내 분석도 같은 방향이었지만, 내 자료에서는 피동 표현이 아닌데도 <b>주어를 생략해 행동하는 사람이 드러나지 않는 문장</b>이 있었다는 점이 달랐다.','선행 자료를 요약만 하지 않고 내 결과와 <b>다른 점</b>을 찾았어요.'],
+  ['흔들어 보기 — 교과서 설명에서 벗어나는 사례','수업에서는 피동 표현이 행동 주체를 숨긴다고 배웠지만, 내 자료에는 <b>능동문인데도</b> 주어가 없어 행동하는 사람이 드러나지 않는 문장이 있었다. 국어는 주어를 자주 생략하므로, 안내문이 어려운 까닭은 피동 표현 하나가 아니라 "주어 생략"과 "딱딱한 종결 표현"이 함께 작용한 결과라고 해석을 고쳤다.','탐구가 가장 깊어진 순간이에요. 교과서 설명을 확인하는 데서 멈추지 않고, 들어맞지 않는 지점을 찾아 해석을 스스로 고쳤어요.'],
   ['흔들어 보기 — 조건을 바꿔 보기','어린이용 시럽 안내문은 "보호자가 ~ 먹여 주세요"처럼 행동하는 사람이 드러나 있었다. 독자가 분명할수록 행동 주체도 드러나는 것은 아닐까?',''],
   ['다른 배움과 잇기 — 다른 과목과 잇기','영어 시간에 배운 수동태와 견주어 보니, 영어 안내문은 "Take 1 tablet after meals."처럼 명령문으로 약을 먹는 사람을 바로 겨냥했다. 국어 안내문이 피동 표현과 주어 생략으로 행동 주체를 흐리는 것과 대조적이다.','다른 과목의 개념을 끌어와 내 발견을 더 또렷하게 만들었어요.'],
   ['다른 배움과 잇기 — 앞으로 잇기','같은 기준으로 노인용 안내문과 어린이 보호자용 안내문을 비교해, 독자에 따라 문장 짜임이 어떻게 달라지는지 탐구하고 싶다.',''],
   ['진로에 적용하기 (고쳐 쓰기안)','원문: 이 약은 식후 30분에 복용되어야 한다. → <b>식사하고 30분 뒤에 드세요.</b><br>원문: 이 약을 복용한 후 졸음이 나타날 수 있으므로 … 하지 말 것. → <b>이 약을 먹으면 졸릴 수 있어요. 약을 먹은 뒤에는 운전하지 마세요.</b><br>고쳐 쓰기 원칙: ① 행동하는 사람을 드러낸다 ② 한 문장에 행동 하나 ③ 지시는 "-세요"로 부드럽게','진로 분야 사람이 실제로 쓸 수 있는 결과물을 <b>국어 지식</b>으로 만들었어요.']]],
  ['종합',[
-  ['탐구 한 줄 요약','약 복용 안내문이 읽기 어려운 까닭을 궁금해하며, 일반의약품 5종의 안내 문장 30개를 문장의 짜임·피동 표현·종결 표현 기준으로 분석함. 피동 표현보다 주어 생략이 이해를 더 방해한다는 점을 발견해 교과서 설명을 보완했고, 행동 주체를 드러내는 고쳐 쓰기 원칙을 제안함.','계기 → 방법 → 발견 → 확장이 한 문단에 다 들어 있어요.']]]
+  ['탐구 한 줄 요약','약 복용 안내문이 읽기 어려운 까닭을 궁금해하며, 일반의약품 안내문의 문장을 문장의 짜임·피동 표현·종결 표현의 관점에서 분석함. 피동 표현뿐 아니라 주어 생략도 행동 주체를 흐린다는 점을 발견해 교과서 설명을 보완했고, 행동 주체를 드러내는 고쳐 쓰기 원칙을 제안함.','계기 → 방법 → 발견 → 확장이 한 문단에 다 들어 있어요.']]]
 ]},
 {title:'신제품 발표는 청중을 어떻게 설득할까', meta:'화법 › 발표와 연설 · 문과·인문사회 · 기본 탐구 (예시 학생 글)', secs:[
  ['STEP 0 · 수업에서 출발하기',[
@@ -1159,7 +1221,7 @@ const EX = [
   ['진로와 만나는 지점','희망 진로: 마케팅 기획자. 제품을 알리는 발표는 마케팅의 핵심이다. 발표의 설득 전략을 분석하면 청중을 고려한 말하기를 배울 수 있다.',''],
   ['나의 탐구 주제','신제품 발표는 어떤 설득 전략으로 청중을 사로잡는가','']]],
  ['STEP 1 · 탐구 질문',[
-  ['최종 탐구 질문','기업 신제품 발표에서 이성적·감성적·인성적 설득은 어떤 비율로 쓰이며, 그 비율은 제품의 성격에 따라 어떻게 달라지는가?','"비율"과 "제품의 성격"이라는 비교 기준이 있어서, 자료를 모으면 답할 수 있는 질문이 되었어요.']]],
+  ['최종 탐구 질문','기업 신제품 발표는 이성적·감성적·인성적 설득 가운데 어떤 전략을 중심으로 쓰며, 그 전략은 제품의 성격에 따라 어떻게 달라지는가?','"제품의 성격"이라는 비교 기준이 있어서, 자료를 모으면 답할 수 있는 질문이 되었어요.']]],
  ['STEP 2 · 언어 자료 분석',[
   ['분석할 언어 자료 (자료명과 출처)','① 가 회사 스마트폰 신제품 발표 영상 — 공식 영상 채널 ② 나 회사 전기차 신제품 발표 영상 — 공식 영상 채널 ③ 다 회사 무선 이어폰 신제품 발표 영상 — 공식 영상 채널<br>(각 영상의 앞부분 10분을 받아 적어 문장 단위로 분석)',''],
   ['개념을 분석 관점으로 바꾸기','설득 전략 → 문장마다 이성적·감성적·인성적 설득 가운데 무엇인지 본다<br>청중 분석 → 청중을 부르거나 청중의 일상에서 출발하는 표현이 있는지 본다',''],
@@ -1168,12 +1230,12 @@ const EX = [
    <tr><td>2 (자료 ②)</td><td>저희는 10년 동안 이 문제 하나에 매달려 왔습니다.</td><td>인성적 설득</td><td>회사의 노력과 경험을 내세워 신뢰를 얻으려 한다. 이런 문장은 발표 처음과 끝에 몰려 있었다.</td></tr>
    <tr><td>3 (자료 ③)</td><td>출근길 지하철, 세상의 소음이 꺼지는 순간을 떠올려 보세요.</td><td>감성적 설득, 청중 분석</td><td>청중이 제품을 쓰는 장면을 상상하게 한다. 청중의 일상에서 출발했다.</td></tr></table>`,'분석마다 어떤 수업 개념으로 보았는지 빠짐없이 적었어요.']]],
  ['STEP 3 · 발견 · 따져 보기 · 넓히기',[
-  ['발견 1','<b>발견한 것</b> 제품의 성격에 따라 설득 전략의 비율이 달라진다.<br><b>근거</b> 성능이 핵심인 제품(자료 ①, ②)은 이성적 설득이, 생활 속 경험이 중요한 제품(자료 ③)은 감성적 설득이 가장 많았다.<br><b>해석</b> 발표자는 청중이 그 제품에서 가장 궁금해하는 것에 맞추어 설득 전략을 고른다.',''],
-  ['발견 2','<b>발견한 것</b> 인성적 설득은 발표의 처음과 끝에 몰려 있다.<br><b>근거</b> 세 발표 모두 인성적 설득 문장의 대부분이 처음 2분과 마지막 2분에 있었다.<br><b>해석</b> 처음에는 믿음을 쌓아 귀 기울이게 하고, 끝에서는 그 믿음을 구매로 이어지게 하려는 것이다.',''],
+  ['발견 1','<b>발견한 것</b> 제품의 성격에 따라 중심이 되는 설득 전략이 달라진다.<br><b>근거가 된 분석</b> 분석 1, 3<br><b>분석에서 드러난 점</b> 성능이 핵심인 스마트폰 발표는 이전 제품과 견주는 근거로 설득했고, 생활 속에서 쓰는 이어폰 발표는 청중이 제품을 쓰는 장면을 떠올리게 했다.<br><b>해석</b> 발표자는 청중이 그 제품에서 가장 궁금해하는 것에 맞추어 설득 전략을 고른다.',''],
+  ['발견 2','<b>발견한 것</b> 인성적 설득은 발표의 처음과 끝에 몰려 있다.<br><b>근거가 된 분석</b> 분석 2<br><b>분석에서 드러난 점</b> 회사의 노력과 경험을 내세우는 말이 발표를 시작할 때와 마무리할 때 나왔다.<br><b>해석</b> 처음에는 믿음을 쌓아 귀 기울이게 하고, 끝에서는 그 믿음을 구매로 이어지게 하려는 것이다.',''],
   ['흔들어 보기 — 교과서 설명에서 벗어나는 사례','"여러분의 아침이 달라집니다"처럼 한 문장에 감성적 설득과 이성적 설득(성능 변화)이 겹치는 문장이 있었다. 이런 문장은 "청중에게 주로 일으키는 효과"를 기준으로 나누기로 하고, 분류 기준을 보완했다.','교과서의 세 갈래 분류가 실제 자료에 깔끔하게 들어맞지 않는 점을 발견하고, 기준을 스스로 다듬었어요.'],
   ['진로에 적용하기','<b>신제품 발표 설계 체크리스트</b>: 청중 분석 → 제품 성격 판단 → 설득 전략 배분 → 처음과 끝에 신뢰 쌓기. 이를 적용해 가상의 "학교 급식 알림 앱" 발표 개요를 설계했다.','']]],
  ['종합',[
-  ['탐구 한 줄 요약','신제품 발표가 연설과 같은 설득 전략을 쓰는지 궁금해하며, 발표 영상 3편의 문장을 이성적·감성적·인성적 설득으로 나누어 분석함. 제품의 성격에 따라 설득 전략의 비율이 달라짐을 발견했고, 한 문장에 여러 전략이 겹치는 사례를 들어 분류 기준을 보완함. 이를 바탕으로 발표 설계 체크리스트를 만듦.','']]]
+  ['탐구 한 줄 요약','신제품 발표가 연설과 같은 설득 전략을 쓰는지 궁금해하며, 발표 영상 3편의 문장을 이성적·감성적·인성적 설득으로 나누어 분석함. 제품의 성격에 따라 중심이 되는 설득 전략이 달라짐을 발견했고, 한 문장에 여러 전략이 겹치는 사례를 들어 분류 기준을 보완함. 이를 바탕으로 발표 설계 체크리스트를 만듦.','']]]
 ]}];
 function renderEx(i){
   const e=EX[i];
