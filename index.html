@@ -185,6 +185,12 @@ mark{background:linear-gradient(transparent 40%,#ffe27a 40%);color:inherit;paddi
 .imgitem span{position:absolute;left:5px;top:5px;background:var(--green);color:#fff;border-radius:6px;font-size:.72rem;padding:1px 7px}
 .imgmsg{font-size:.85rem;margin-top:8px;color:var(--sub)}
 .cchips{display:flex;flex-wrap:wrap;gap:6px}
+.fprev{display:grid;gap:8px;margin-top:10px}
+.fcard{background:#f4f8f2;border:1px solid #c9ddcf;border-radius:10px;padding:10px 12px;font-size:.88rem}
+.fcard .fh{font-weight:700;color:var(--green-d);margin-bottom:4px}
+.fcard .fh small{font-weight:500;color:var(--sub);margin-left:6px}
+.fcard p{margin:2px 0;white-space:pre-wrap}
+.fcard p b{color:var(--sub);font-weight:600;margin-right:4px}
 body.g-hw [data-g="gr"],body.g-gr [data-g="hw"]{display:none}
 .lhead,.lrow{display:grid;grid-template-columns:34px 1fr 1.3fr 30px;gap:8px;align-items:center}
 .lhead{font-size:.8rem;font-weight:700;color:var(--sub);margin:4px 0 4px}
@@ -758,7 +764,7 @@ function blockHtml(b){
     case 'links': return `<div id="linkBox">${LINKS.map(s=>`<div class="shake" data-shake="${s[0]}"><label><input type="checkbox" data-k="${s[0]}_on"><span><b>${s[1]}</b><small>${s[2]}</small></span></label><textarea data-k="${s[0]}" rows="4" ${phAttr(s[0],s[3])}></textarea></div>`).join('')}</div>`;
     case 'finds': return FINDS.map(f=>`<div class="field"><div class="f-head"><span class="lab">발견 ${f.n}${f.n===1?'<span class="req">필수</span>':'<span class="opt">선택</span>'}</span>${f.n===1?'<span class="skill">해석과 논증</span>':''}</div>
       <div class="fgrid"><div><label for="find${f.n}_w">발견한 것 (한 문장)</label><input type="text" id="find${f.n}_w" data-k="find${f.n}_w" ${phAttr('find'+f.n+'_w', f.w)}></div>
-      <div><label>근거가 된 분석${f.n===1?' <span class="req">필수</span>':''} <span class="opt">눌러서 고르기</span></label><div class="fpick" data-fn="${f.n}"></div></div>
+      <div><label>근거가 된 분석${f.n===1?' <span class="req">필수</span>':''} <span class="opt">눌러서 고르면 아래에 그 분석이 펼쳐져요</span></label><div class="fpick" data-fn="${f.n}"></div></div>
       <div><label for="find${f.n}_e">분석에서 드러난 점 <span class="opt">선택</span></label><input type="text" id="find${f.n}_e" data-k="find${f.n}_e" ${phAttr('find'+f.n+'_e', f.e)}></div>
       <div><label for="find${f.n}_m">해석 — 왜 그런가, 무엇을 뜻하나</label><textarea id="find${f.n}_m" data-k="find${f.n}_m" rows="3" ${phAttr('find'+f.n+'_m', f.m)}></textarea></div></div></div>`).join('');
     case 'images': return `<div class="field"><div class="f-head"><span class="lab">결과물 이미지·PDF 넣기<span class="opt">선택</span></span></div>
@@ -888,7 +894,11 @@ function renderFindChips(){
   document.querySelectorAll('.fpick').forEach(el=>{
     const n=el.dataset.fn; const sel=(S.findRows||{})[n]||[];
     const list=S.rows.map((r,i)=>({r,i})).filter(x=>rowHas(x.r));
-    el.innerHTML = list.length ? `<div class="cchips">${list.map(x=>`<button type="button" class="cchip ${sel.includes(x.r.id)?'on':''}" data-act="fchip" data-fn="${n}" data-id="${x.r.id}" title="${esc(String(x.r.quote||'').slice(0,60))}">분석 ${x.i+1}</button>`).join('')}</div>`
+    const snip=r=>{ const t=String(r.quote||'').trim()||String(r.analysis||'').trim(); const c=t.replace(/\s+/g,' '); return c.length>15?c.slice(0,15)+'…':c; };
+    const chosen=list.filter(x=>sel.includes(x.r.id));
+    el.innerHTML = list.length ? `<div class="cchips">${list.map(x=>`<button type="button" class="cchip ${sel.includes(x.r.id)?'on':''}" data-act="fchip" data-fn="${n}" data-id="${x.r.id}" title="${esc(String(x.r.quote||'').slice(0,80))}">분석 ${x.i+1} · ${esc(snip(x.r))}</button>`).join('')}</div>`
+        + (chosen.length ? `<div class="fprev">${chosen.map(x=>{ const r=x.r; const meta=[srcLabel(r)?'자료 '+srcLabel(r):'', critLabel(r)].filter(Boolean).join(' · ');
+            return `<div class="fcard"><div class="fh">분석 ${x.i+1}${meta?`<small>${esc(meta)}</small>`:''}</div>${String(r.quote||'').trim()?`<p><b>원문</b>${esc(r.quote)}</p>`:''}${String(r.analysis||'').trim()?`<p><b>분석</b>${esc(r.analysis)}</p>`:''}</div>`; }).join('')}</div>` : '')
       : `<p class="hint" style="margin:4px 0 0">2-2 분석표를 먼저 쓰면 여기서 분석을 골라요.</p>`;
   });
 }
