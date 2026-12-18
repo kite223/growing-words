@@ -186,6 +186,12 @@ mark{background:linear-gradient(transparent 40%,#ffe27a 40%);color:inherit;paddi
 .imgmsg{font-size:.85rem;margin-top:8px;color:var(--sub)}
 .cchips{display:flex;flex-wrap:wrap;gap:6px}
 .fprev{display:grid;gap:8px;margin-top:10px}
+.lwarn{margin:-4px 0 8px 42px;font-size:.84rem;color:var(--warn)}
+.lwarn:empty{display:none}
+.lwarn::before{content:"⚠ "}
+.srcguide{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:6px;background:#fff}
+.srcguide th,.srcguide td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.srcguide th{background:var(--green-l);font-size:.8rem}
 .fcard{background:#f4f8f2;border:1px solid #c9ddcf;border-radius:10px;padding:10px 12px;font-size:.88rem}
 .fcard .fh{font-weight:700;color:var(--green-d);margin-bottom:4px}
 .fcard .fh small{font-weight:500;color:var(--sub);margin-left:6px}
@@ -548,7 +554,7 @@ const STEPS = [
   blocks:[
    {k:'chk', type:'checks', label:'점검 목록', req:'all', items:[
      ['chk2','분석표의 모든 분석에서 "적용한 수업 개념"을 골랐다'],
-     ['chk3','분석할 언어 자료 목록에 자료명과 출처를 모두 적었다'],
+     ['chk3','분석할 언어 자료마다 자료명과 출처를 구체적으로 적었다 (다른 사람이 다시 찾을 수 있을 만큼)'],
      ['chk4','분석이 자료를 옮겨 적는 데서 멈추지 않고 "왜, 어떻게"를 설명한다'],
      ['chk5','모은 자료가 최종 탐구 질문에 답할 수 있다']]},
    {k:'chk_fix', type:'area', label:'점검하며 고친 점', req:true, rows:3, skill:'자기 조정',
@@ -751,7 +757,17 @@ function blockHtml(b){
     case 'datalist': return `<div class="field"><div class="f-head"><span class="lab">분석할 언어 자료<span class="req">필수</span></span><span class="skill">자료 선정</span></div>
       <p class="hint">자료 하나에 한 줄씩 <b>자료명</b>과 <b>출처</b>(매체, 날짜, 누리집 주소 등)를 적어요. 번호는 자동으로 붙고, <mark>여기 적은 자료는 분석표에서 눌러 고를 수 있어요.</mark></p>
       <div class="lhead"><span></span><span>자료명</span><span>출처</span><span></span></div><div id="dataBox"></div>
-      <button class="ladd" data-act="adddata">＋ 자료 추가</button></div>`;
+      <button class="ladd" data-act="adddata">＋ 자료 추가</button>
+      <details class="help" open><summary>출처는 이렇게 써요</summary><div class="help-body">
+        "논문", "기사", "유튜브"처럼 종류만 적으면 안 돼요. <b>다른 사람이 그 자료를 다시 찾을 수 있을 만큼</b> 구체적으로 적어요.
+        <table class="srcguide"><tr><th style="width:22%">자료 종류</th><th style="width:36%">꼭 적을 것</th><th>예</th></tr>
+        <tr><td>논문</td><td>쓴 사람, 논문 제목, 학술지 이름, 연도</td><td>홍길동(2023), 「공공 안내문의 피동 표현 연구」, 『국어교육연구』</td></tr>
+        <tr><td>신문·인터넷 기사</td><td>언론사, 기사 제목, 날짜</td><td>○○일보, 「재난 문자, 이대로 괜찮나」, 2026. 8. 12.</td></tr>
+        <tr><td>영상</td><td>채널 이름, 영상 제목, 올린 날짜</td><td>○○전자 공식 채널, 「신제품 발표회」, 2026. 9. 3.</td></tr>
+        <tr><td>누리집·공공 자료</td><td>기관 이름, 자료 제목, 주소, 확인한 날짜</td><td>국립국어원, 「○○ 안내」, korean.go.kr, 2026. 12. 18. 확인</td></tr>
+        <tr><td>책</td><td>쓴 사람, 책 제목, 출판사, 연도</td><td>홍길동, 『○○』, ○○출판사, 2024</td></tr>
+        <tr><td>직접 모은 자료</td><td>언제, 어디서, 어떤 상황에서 모았는지</td><td>2026. 12. 10. 학교 앞 편의점 키오스크 안내 문구 촬영 (사람은 A, B로 적고 이름은 쓰지 않아요)</td></tr></table>
+      </div></details></div>`;
     case 'critlist': return `<div class="field"><div class="f-head"><span class="lab">개념을 분석 관점으로 바꾸기<span class="req">필수</span></span><span class="skill">개념 적용</span></div>
       <p class="hint">위의 수업 개념으로 자료에서 <b>무엇을 살펴볼지</b> 정해요. <mark>한 줄에 개념 하나씩 써요. 한 줄이 분석표에서 고를 수 있는 개념 버튼 하나가 돼요.</mark> 개념 두 개를 한 줄에 함께 쓰면 버튼도 하나로 묶여 버리니, 개념마다 줄을 나누어 쓰세요.</p>
       <div class="lhead"><span></span><span>수업 개념</span><span>이 개념으로 살펴볼 것</span><span></span></div><div id="critBox"></div>
@@ -873,6 +889,17 @@ const DPHS={gr:[['A 감기약 첨부 문서','제조사 누리집 (주소, 확�
            hw:[['가 회사 스마트폰 신제품 발표 영상','공식 영상 채널 (주소, 확인한 날짜)'],['나 회사 전기차 신제품 발표 영상','공식 영상 채널']]};
 const CPHS={gr:[['피동 표현','문장에 행동하는 사람이 드러나는지 본다'],['문장의 짜임','안은문장이 얼마나 길게 이어지는지 본다']],
            hw:[['설득 전략','문장마다 이성적·감성적·인성적 설득 가운데 무엇인지 본다'],['청중 분석','청중을 부르거나 청중의 일상에서 출발하는 표현이 있는지 본다']]};
+const SRCKIND=[[/논문|학술|학위/,'논문이라면 쓴 사람, 논문 제목, 학술지 이름, 연도를 적어요.'],
+ [/기사|신문|뉴스|일보/,'기사라면 언론사, 기사 제목, 날짜를 적어요.'],
+ [/유튜브|영상|동영상|방송|채널/,'영상이라면 채널 이름, 영상 제목, 올린 날짜를 적어요.'],
+ [/책|도서/,'책이라면 쓴 사람, 책 제목, 출판사, 연도를 적어요.'],
+ [/인터넷|네이버|구글|다음|누리집|홈페이지|사이트|웹|블로그|검색/,'누리집 자료라면 기관이나 누리집 이름, 자료 제목, 주소, 확인한 날짜를 적어요.']];
+function srcWarn(src){
+  const t=String(src||'').trim(); if(!t) return '';
+  if(t.replace(/\s/g,'').length>=8) return '';
+  const k=SRCKIND.find(x=>x[0].test(t));
+  return '출처를 더 구체적으로 적어 주세요. '+(k?k[1]:'누가 만든 어떤 자료인지, 어디에 있는지, 언제 것인지 적어요.');
+}
 function renderLists(){
   S.data=S.data||[]; S.crit=S.crit||[]; const DPH=DPHS[grp()], CPH=CPHS[grp()];
   while(S.data.length<2) S.data.push({id:uid()});
@@ -881,7 +908,8 @@ function renderLists(){
   if(db) db.innerHTML=S.data.map((d,i)=>`<div class="lrow"><span class="lnum">${CIRC[i]}</span>
     <input type="text" data-dk="name" data-di="${i}" value="${esc(d.name)}" placeholder="${i<2?'예: '+DPH[i][0]:'자료명'}">
     <input type="text" data-dk="src" data-di="${i}" value="${esc(d.src)}" placeholder="${i<2?'예: '+DPH[i][1]:'출처'}">
-    ${S.data.length>1?`<button class="ldel" data-act="deldata" data-i="${i}" title="이 자료 지우기" aria-label="자료 ${i+1} 지우기">×</button>`:'<span></span>'}</div>`).join('');
+    ${S.data.length>1?`<button class="ldel" data-act="deldata" data-i="${i}" title="이 자료 지우기" aria-label="자료 ${i+1} 지우기">×</button>`:'<span></span>'}</div>
+    <div class="lwarn" data-wi="${i}">${esc(srcWarn(d.src))}</div>`).join('');
   const cb=document.getElementById('critBox');
   if(cb) cb.innerHTML=S.crit.map((c,i)=>`<div class="lrow"><span class="lnum">${i+1}</span>
     <input type="text" data-ck="c" data-ci="${i}" value="${esc(c.c)}" placeholder="${i<2?'예: '+CPH[i][0]:'수업 개념'}">
@@ -959,7 +987,11 @@ function unitsOf(st){
     if(f.type==='flow'){ FLOW.forEach(x=>{ if(x[0]==='flow6' && v('mode')!=='deep') return; push(`탐구 흐름 · ${x[1]}`, filled(x[0])); }); return; }
     if(f.type==='links'){ const min=mode().link; const n=LINKS.filter(s=>S.f[s[0]+'_on'] && filled(s[0])).length;
       for(let i=0;i<min;i++) push(`다른 배움과 잇기 ${i+1}`, n>i); return; }
-    if(f.type==='datalist'){ push('분석할 언어 자료 (자료명과 출처)', (S.data||[]).some(d=>String(d.name||'').trim()&&String(d.src||'').trim())); return; }
+    if(f.type==='datalist'){ push('분석할 언어 자료 (자료명과 출처)', (S.data||[]).some(d=>String(d.name||'').trim()&&String(d.src||'').trim()));
+      (S.data||[]).forEach((d,i)=>{ if(!String(d.name||'').trim()) return;
+        const sv=String(d.src||'').trim();
+        push(!sv ? `자료 ${CIRC[i]}의 출처 쓰기` : `자료 ${CIRC[i]}의 출처가 너무 짧아요 — 구체적으로 고치기`, !!sv && !srcWarn(sv)); });
+      return; }
     if(f.type==='critlist'){ push('개념을 분석 관점으로 바꾸기', (S.crit||[]).some(c=>String(c.c||'').trim()&&String(c.look||'').trim())); return; }
     if(f.type==='finds'){ push('발견 1 · 발견한 것', filled('find1_w')); push('발견 1 · 근거가 된 분석', !!findLabel(1)); push('발견 1 · 해석', filled('find1_m')); return; }
     if(!f.k || !f.req) return;
@@ -1003,7 +1035,9 @@ function go(id){
 }
 document.addEventListener('input', e=>{
   const el=e.target;
-  if(el.dataset.dk){ S.data[+el.dataset.di][el.dataset.dk]=el.value; refreshChips(); save(); updateProgress(); return; }
+  if(el.dataset.dk){ S.data[+el.dataset.di][el.dataset.dk]=el.value;
+    if(el.dataset.dk==='src'){ const w=document.querySelector(`.lwarn[data-wi="${el.dataset.di}"]`); if(w) w.textContent=srcWarn(el.value); }
+    refreshChips(); save(); updateProgress(); return; }
   if(el.dataset.ck){ S.crit[+el.dataset.ci][el.dataset.ck]=el.value; refreshChips(); save(); updateProgress(); return; }
   if(el.dataset.rk){ const i=+el.dataset.ri; S.rows[i][el.dataset.rk]=el.value;
     const st=el.closest('.rowcard').querySelector('.st'); const ok=rowDone(S.rows[i]); st.textContent=ok?'✔ 작성 완료':'작성 중'; st.classList.toggle('ok',ok);
